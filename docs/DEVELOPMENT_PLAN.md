@@ -8,7 +8,9 @@ Development is phase-based. A phase is complete only when its implementation, te
 - `dev` and diagnostic investigation branches maintained independently.
 - Diagnostic branch collected lifecycle evidence; the available reports did not establish a confirmed root cause.
 
-## Current phase — derivative identity and OLED UI
+## Current phase — derivative identity and OLED UI (dev branch only)
+
+This diagnostic branch receives the shared documentation refresh only in this phase. Its application source, package identity and diagnostic instrumentation are unchanged. Do not infer that the dev-branch UI/package changes are present in a diagnostic APK.
 
 ### Main branch scope
 
