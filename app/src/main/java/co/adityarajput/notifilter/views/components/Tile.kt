@@ -1,6 +1,7 @@
 package co.adityarajput.notifilter.views.components
 
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.combinedClickable
@@ -31,7 +32,7 @@ fun Tile(
     dividerBetweenTitleAndContent: Boolean = false,
 ) {
     Card(
-        Modifier
+        modifier = Modifier
             .fillMaxWidth()
             .padding(dimensionResource(R.dimen.padding_small))
             .animateContentSize(
@@ -44,6 +45,7 @@ fun Tile(
                 onClick = onClick,
                 onLongClick = onLongClick ?: onClick,
             ),
+        border = BorderStroke(3.dp, MaterialTheme.colorScheme.outline),
     ) {
         Column(
             Modifier
