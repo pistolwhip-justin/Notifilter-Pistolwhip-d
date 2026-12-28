@@ -62,7 +62,7 @@ fun AboutScreen(goBack: () -> Unit) {
                         buildAnnotatedString {
                             withStyle(
                                 SpanStyle(
-                                    MaterialTheme.colorScheme.primary,
+                                    Color.White,
                                     fontWeight = FontWeight.Bold,
                                 )
                             ) { append(stringResource(R.string.app_name)) }
@@ -78,7 +78,7 @@ fun AboutScreen(goBack: () -> Unit) {
                             stringResource(R.string.app_links),
                             TextLinkStyles(
                                 SpanStyle(
-                                    MaterialTheme.colorScheme.primary,
+                                    Color.White,
                                     textDecoration = TextDecoration.Underline,
                                 ),
                             ),
