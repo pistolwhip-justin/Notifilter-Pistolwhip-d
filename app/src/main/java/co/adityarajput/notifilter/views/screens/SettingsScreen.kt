@@ -91,6 +91,7 @@ fun SettingsScreen(
                     Modifier
                         .fillMaxWidth()
                         .padding(dimensionResource(R.dimen.padding_small)),
+                    border = BorderStroke(3.dp, MaterialTheme.colorScheme.outline),
                 ) {
                     Text(
                         stringResource(R.string.settings_section_1),
