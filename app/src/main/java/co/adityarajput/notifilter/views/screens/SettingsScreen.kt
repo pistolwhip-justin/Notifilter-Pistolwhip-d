@@ -7,6 +7,7 @@ import android.os.Looper
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -22,6 +23,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import co.adityarajput.notifilter.BuildConfig
 import co.adityarajput.notifilter.R
 import co.adityarajput.notifilter.data.AppContainer
@@ -151,55 +153,6 @@ fun SettingsScreen(
                                 }
                             },
                         )
-                    }
-                }
-                Card(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(dimensionResource(R.dimen.padding_small)),
-                ) {
-                    Text(
-                        stringResource(R.string.settings_section_2),
-                        Modifier.padding(
-                            dimensionResource(R.dimen.padding_large),
-                            dimensionResource(R.dimen.padding_medium),
-                        ),
-                        fontWeight = FontWeight.Medium,
-                    )
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(
-                                start = dimensionResource(R.dimen.padding_large),
-                                end = dimensionResource(R.dimen.padding_large),
-                                bottom = dimensionResource(R.dimen.padding_medium),
-                            ),
-                        Arrangement.SpaceBetween,
-                        Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            stringResource(R.string.app_theme),
-                            Modifier.padding(end = dimensionResource(R.dimen.padding_small)),
-                            style = MaterialTheme.typography.titleSmall,
-                        )
-                        SingleChoiceSegmentedButtonRow {
-                            Brightness.entries.forEachIndexed { i, b ->
-                                SegmentedButton(
-                                    i == viewModel.brightness.ordinal,
-                                    {
-                                        Preferences.brightness = i
-                                        viewModel.brightness = Brightness.entries[i]
-                                    },
-                                    SegmentedButtonDefaults.itemShape(i, 3),
-                                    label = {
-                                        Icon(
-                                            painterResource(b.icon),
-                                            stringResource(b.description),
-                                        )
-                                    },
-                                )
-                            }
-                        }
                     }
                 }
                 Card(
