@@ -48,12 +48,12 @@ The repository's [privacy notes](privacy.md) describe the base application's dat
 
 ## 📲 Install & Configure
 
-1. Download **NotiFilter DiagnosticWTF** from the repository's [GitHub Releases page](https://github.com/pistolwhip-justin/my-NotiFilter/releases). The APK and complete setup package are attached to a diagnostic release. Use the release assets—not temporary Actions artifacts.
+1. Download **NotiFilter DiagnosticWTF** from the repository's [GitHub Releases page](https://github.com/pistolwhip-justin/Notifilter-Pistolwhip-d/releases). The APK and complete setup package are attached to a diagnostic release. Use the release assets—not temporary Actions artifacts.
 2. If an earlier DiagnosticWTF build is installed, uninstall that diagnostic build before installing this one. This build uses a different signing identity. Your separate production NotiFilter installation can remain installed.
 3. Install the APK and grant notification access when Android requests it.
 4. Create a fine-grained GitHub personal access token at [GitHub token settings](https://github.com/settings/personal-access-tokens/new):
    - Resource owner: `pistolwhip-justin`
-   - Repository access: only `my-NotiFilter`
+   - Repository access: only `Notifilter-Pistolwhip-d`
    - Repository permission: **Contents — Read and write**
 5. Save the token by itself in a file named `github_token.txt`. In the app, open **Settings → Diagnostic report → Import token file** and select that file.
 6. Delete the plaintext token file from Downloads after importing it. Do not share the token in an issue, report, or chat.
@@ -83,14 +83,25 @@ The next step is to analyze a report captured while the listener is in the faile
 
 ## 🧰 Source, Builds & Project Links
 
-- 🧩 [Diagnostic source branch](https://github.com/pistolwhip-justin/my-NotiFilter/tree/diagnostic/samsung-a15-listener-persistence)
-- 📦 [GitHub Releases — installable APK and setup package](https://github.com/pistolwhip-justin/my-NotiFilter/releases)
-- ⚙️ [Samsung A15 diagnostic build workflow](https://github.com/pistolwhip-justin/my-NotiFilter/actions/workflows/samsung_a15_diagnostic.yml)
-- 🗂️ [Diagnostic report submissions](https://github.com/pistolwhip-justin/my-NotiFilter/tree/diagnostic/samsung-a15-listener-persistence/diagnostics/submissions)
+- 🧩 [Diagnostic source branch](https://github.com/pistolwhip-justin/Notifilter-Pistolwhip-d/tree/diagnostic/samsung-a15-listener-persistence)
+- 📦 [GitHub Releases — installable APK and setup package](https://github.com/pistolwhip-justin/Notifilter-Pistolwhip-d/releases)
+- ⚙️ [Samsung A15 diagnostic build workflow](https://github.com/pistolwhip-justin/Notifilter-Pistolwhip-d/actions/workflows/samsung_a15_diagnostic.yml)
+- 🗂️ [Diagnostic report submissions](https://github.com/pistolwhip-justin/Notifilter-Pistolwhip-d/tree/diagnostic/samsung-a15-listener-persistence/diagnostics/submissions)
 - 🌱 [Upstream NotiFilter project](https://github.com/BURG3R5/NotiFilter)
 
 This repository is a fork of [BURG3R5/NotiFilter](https://github.com/BURG3R5/NotiFilter). The upstream project provides the original notification-filtering application; this branch is specifically for DiagnosticWTF instrumentation and investigation.
 
 ---
 
-**Last updated:** 2026-11-02
+## 📚 Shared project documentation
+
+- [Project overview](docs/PROJECT_OVERVIEW.md)
+- [Requirements](docs/REQUIREMENTS.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Development plan](docs/DEVELOPMENT_PLAN.md)
+- [Testing and validation](docs/TESTING.md)
+- [Decision register](docs/DECISIONS.md)
+- [Build and release](docs/RELEASE.md)
+- [Agent instructions](AGENTS.md)
+
+**Last updated:** 2026-12-28
