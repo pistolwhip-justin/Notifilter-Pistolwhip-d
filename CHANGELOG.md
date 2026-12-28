@@ -1,13 +1,9 @@
 # Changelog
 
-## Unreleased — derivative identity and OLED UI
+## 2026-12-28 — documentation maintenance
 
-- Main app application ID changed to `co.pistolwhip.notifilter.diag`.
-- User-facing name set to `Notifilter Pistolwhip'd`.
-- OLED-black theme, system typography and dynamic system colors introduced.
-- Permission checkboxes replaced with right-aligned switches.
-- Section divider styling standardized.
-- Monochrome adaptive icon layer confirmed in launcher resources.
-- Project documentation established and synchronized across development tracks.
+- Added repository agent instructions and project overview, requirements, architecture, development plan, testing, decision and release documents.
+- Updated the diagnostic README to use the renamed repository URLs.
+- No diagnostic application source, package identity, instrumentation or release artifact was changed in this documentation-only update.
 
 Historical upstream changelog entries remain in `metadata/en-US/changelogs/`.
