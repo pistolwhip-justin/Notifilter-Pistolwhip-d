@@ -1,6 +1,7 @@
-name: Notifilter Pistolwhip'd 4.16.0 test release
+name: Notifilter Pistolwhip'd 4.16.0 test release — finalized UI
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - dev
