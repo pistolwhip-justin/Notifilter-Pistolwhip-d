@@ -16,7 +16,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "co.adityarajput.notifilter"
+        applicationId = "co.pistolwhip.notifilter.diag"
         minSdk = 29
         targetSdk = 36
         versionCode = 37
@@ -27,8 +27,8 @@ android {
 
     buildTypes {
         debug {
-            applicationIdSuffix = ".debug"
-            resValue("string", "app_name_launcher", "NotiFilter Debug")
+            
+            resValue("string", "app_name_launcher", "Notifilter Pistolwhip'd")
         }
         create("nightly") {
             isDebuggable = false
@@ -39,7 +39,7 @@ android {
                 "proguard/nightly.pro",
             )
             applicationIdSuffix = ".nightly"
-            resValue("string", "app_name_launcher", "NotiFilter Nightly")
+            resValue("string", "app_name_launcher", "Notifilter Pistolwhip'd Nightly")
         }
         release {
             isDebuggable = false
