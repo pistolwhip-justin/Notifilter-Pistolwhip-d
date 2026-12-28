@@ -1,4 +1,4 @@
-name: Notifilter Pistolwhip'd 4.16.0 test release — finalized UI
+name: Notifilter Pistolwhip'd 4.16.0 test release — final resource validation
 
 on:
   workflow_dispatch:
