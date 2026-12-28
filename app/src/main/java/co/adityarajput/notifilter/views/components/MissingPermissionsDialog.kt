@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -55,13 +54,12 @@ fun MissingPermissionsDialog(
                 hasPermissions.forEach { (permission, granted) ->
                     Row(
                         Modifier
-                            .toggleable(granted, !granted) { context.request(permission) }
                             .padding(vertical = dimensionResource(R.dimen.padding_small)),
                         Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
                         Alignment.CenterVertically,
                     ) {
-                        Checkbox(granted, null)
                         Text(
+                            Modifier.weight(1f),
                             stringResource(
                                 when (permission) {
                                     Permission.ACCESSIBILITY_SERVICE -> R.string.explain_accessibility_service_permission
@@ -73,6 +71,11 @@ fun MissingPermissionsDialog(
                             ),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Normal,
+                        )
+                        Switch(
+                            checked = granted,
+                            onCheckedChange = { if (!granted) context.request(permission) },
+                            enabled = !granted,
                         )
                     }
                 }
