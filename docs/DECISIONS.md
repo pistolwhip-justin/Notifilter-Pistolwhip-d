@@ -14,7 +14,7 @@
 
 **Reason:** Give the derivative a separate install identity without unnecessary source/package migrations.
 
-**Status:** Implemented in the current phase; artifact verification required.
+**Status:** Implemented on `dev`; artifact verification required. The diagnostic branch retains its existing package identity.
 
 ## D-003 — OLED/system UI styling
 
