@@ -39,7 +39,7 @@ android {
                 "proguard/nightly.pro",
             )
             applicationIdSuffix = ".nightly"
-            resValue("string", "app_name_launcher", "Notifilter Pistolwhip'd Nightly")
+            resValue("string", "app_name_launcher", "Notifilter Pistolwhip'd")
         }
         release {
             isDebuggable = false
