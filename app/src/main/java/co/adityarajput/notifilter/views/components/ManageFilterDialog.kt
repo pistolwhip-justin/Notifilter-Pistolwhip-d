@@ -65,8 +65,7 @@ fun ManageFilterDialog(viewModel: FiltersViewModel) {
                     hideDialog()
                 },
                 colors = ButtonDefaults.textButtonColors(
-                    contentColor = if (dialogState == FilterDialogState.DELETE) MaterialTheme.colorScheme.tertiary
-                    else Color.Unspecified,
+                    contentColor = Color.White,
                 ),
             ) {
                 Text(
