@@ -849,7 +849,7 @@ private fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
                         stringResource(R.string.notification_template_advice),
                         TextLinkStyles(
                             SpanStyle(
-                                MaterialTheme.colorScheme.primary,
+                                Color.White,
                                 textDecoration = TextDecoration.Underline,
                             ),
                         ),
