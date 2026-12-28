@@ -12,7 +12,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -32,6 +31,7 @@ import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import co.adityarajput.notifilter.R
 import co.adityarajput.notifilter.data.models.*
@@ -121,7 +121,7 @@ fun UpsertFilterScreen(
                     Modifier
                         .fillMaxWidth(0.5f)
                         .padding(end = dimensionResource(R.dimen.padding_small)),
-                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.primary),
+                    colors = ButtonDefaults.textButtonColors(contentColor = Color.White),
                 ) {
                     Text(
                         if (viewModel.state.page.isFirstPage()) stringResource(R.string.cancel)
@@ -148,7 +148,7 @@ fun UpsertFilterScreen(
                         .fillMaxWidth()
                         .padding(start = dimensionResource(R.dimen.padding_small)),
                     viewModel.state.error == null,
-                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary),
+                    colors = ButtonDefaults.textButtonColors(contentColor = Color.White),
                 ) {
                     Text(
                         if (viewModel.state.page.isFirstPage()) stringResource(R.string.skip)
@@ -248,32 +248,29 @@ private fun PackagePage(viewModel: UpsertFilterViewModel) {
         Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium)),
     ) {
         Row(
-            Modifier.toggleable(showAdvancedOptions) { showAdvancedOptions = it },
-            Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
+            Modifier.fillMaxWidth(),
+            Arrangement.SpaceBetween,
             Alignment.CenterVertically,
         ) {
-            Checkbox(showAdvancedOptions, null)
             Text(
                 stringResource(R.string.advanced_options),
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Normal,
             )
+            Switch(
+                checked = showAdvancedOptions,
+                onCheckedChange = { showAdvancedOptions = it },
+            )
         }
         if (showAdvancedOptions) {
             Row(
                 Modifier
-                    .padding(horizontal = dimensionResource(R.dimen.padding_small))
-                    .toggleable(viewModel.state.values.app == Any) {
-                        viewModel.updateForm(
-                            FormPage.PACKAGE,
-                            viewModel.state.values.copy(app = if (it) Any else None),
-                        )
-                    },
-                Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
+                    .fillMaxWidth()
+                    .padding(horizontal = dimensionResource(R.dimen.padding_small)),
+                Arrangement.SpaceBetween,
                 Alignment.CenterVertically,
             ) {
-                Checkbox(viewModel.state.values.app == Any, null)
-                Column {
+                Column(Modifier.weight(1f)) {
                     Text(
                         stringResource(R.string.target_all_apps),
                         style = MaterialTheme.typography.labelLarge,
@@ -286,16 +283,24 @@ private fun PackagePage(viewModel: UpsertFilterViewModel) {
                         fontWeight = FontWeight.Normal,
                     )
                 }
+                Switch(
+                    checked = viewModel.state.values.app == Any,
+                    onCheckedChange = {
+                        viewModel.updateForm(
+                            FormPage.PACKAGE,
+                            viewModel.state.values.copy(app = if (it) Any else None),
+                        )
+                    },
+                )
             }
             Row(
                 Modifier
-                    .padding(horizontal = dimensionResource(R.dimen.padding_small))
-                    .toggleable(showSystemPackages) { showSystemPackages = it },
-                Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
+                    .fillMaxWidth()
+                    .padding(horizontal = dimensionResource(R.dimen.padding_small)),
+                Arrangement.SpaceBetween,
                 Alignment.CenterVertically,
             ) {
-                Checkbox(showSystemPackages, null)
-                Column {
+                Column(Modifier.weight(1f)) {
                     Text(
                         stringResource(R.string.show_system_packages),
                         style = MaterialTheme.typography.labelLarge,
@@ -308,6 +313,10 @@ private fun PackagePage(viewModel: UpsertFilterViewModel) {
                         fontWeight = FontWeight.Normal,
                     )
                 }
+                Switch(
+                    checked = showSystemPackages,
+                    onCheckedChange = { showSystemPackages = it },
+                )
             }
         }
     }
@@ -474,7 +483,7 @@ private fun PatternPage(viewModel: UpsertFilterViewModel) {
             ),
             TextLinkStyles(
                 SpanStyle(
-                    MaterialTheme.colorScheme.primary,
+                    Color.White,
                     textDecoration = TextDecoration.Underline,
                 ),
             ),
@@ -938,7 +947,7 @@ private fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
             }
         }
     }
-    HorizontalDivider()
+    HorizontalDivider(thickness = 3.dp, color = MaterialTheme.colorScheme.outline)
     Text(
         stringResource(R.string.display_options),
         style = MaterialTheme.typography.titleSmall,
@@ -946,40 +955,48 @@ private fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
     )
     Row(
         Modifier
-            .padding(horizontal = dimensionResource(R.dimen.padding_small))
-            .toggleable(viewModel.state.values.historyEnabled) {
+            .fillMaxWidth()
+            .padding(horizontal = dimensionResource(R.dimen.padding_small)),
+        Arrangement.SpaceBetween,
+        Alignment.CenterVertically,
+    ) {
+        Text(
+            stringResource(R.string.describe_history_screen),
+            Modifier.weight(1f),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Normal,
+        )
+        Switch(
+            checked = viewModel.state.values.historyEnabled,
+            onCheckedChange = {
                 viewModel.updateForm(
                     FormPage.ACTION,
                     viewModel.state.values.copy(historyEnabled = it),
                 )
             },
-        Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
-        Alignment.CenterVertically,
-    ) {
-        Checkbox(viewModel.state.values.historyEnabled, null)
-        Text(
-            stringResource(R.string.describe_history_screen),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Normal,
         )
     }
     Row(
         Modifier
-            .padding(horizontal = dimensionResource(R.dimen.padding_small))
-            .toggleable(viewModel.state.values.widgetEnabled) {
+            .fillMaxWidth()
+            .padding(horizontal = dimensionResource(R.dimen.padding_small)),
+        Arrangement.SpaceBetween,
+        Alignment.CenterVertically,
+    ) {
+        Text(
+            stringResource(R.string.describe_widget),
+            Modifier.weight(1f),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Normal,
+        )
+        Switch(
+            checked = viewModel.state.values.widgetEnabled,
+            onCheckedChange = {
                 viewModel.updateForm(
                     FormPage.ACTION,
                     viewModel.state.values.copy(widgetEnabled = it),
                 )
             },
-        Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
-        Alignment.CenterVertically,
-    ) {
-        Checkbox(viewModel.state.values.widgetEnabled, null)
-        Text(
-            stringResource(R.string.describe_widget),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Normal,
         )
     }
     if (viewModel.state.values.widgetEnabled) {
@@ -1125,7 +1142,7 @@ private fun SchedulePage(viewModel: UpsertFilterViewModel) {
                 Text(
                     day,
                     color = if (selected) MaterialTheme.colorScheme.onSurface
-                    else MaterialTheme.colorScheme.primary,
+                    else Color.White,
                     style = MaterialTheme.typography.labelLarge,
                 )
             }
@@ -1140,22 +1157,26 @@ private fun SchedulePage(viewModel: UpsertFilterViewModel) {
         )
     var showCooldownInput by remember { mutableStateOf(viewModel.state.values.cooldown != null) }
     Row(
-        Modifier.toggleable(showCooldownInput) {
-            showCooldownInput = it
-            if (!it)
-                viewModel.updateForm(
-                    viewModel.state.page,
-                    viewModel.state.values.copy(cooldown = null),
-                )
-        },
-        Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
+        Modifier.fillMaxWidth(),
+        Arrangement.SpaceBetween,
         Alignment.CenterVertically,
     ) {
-        Checkbox(showCooldownInput, null)
         Text(
             stringResource(R.string.filter_cooldown),
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Normal,
+        )
+        Switch(
+            checked = showCooldownInput,
+            onCheckedChange = {
+                showCooldownInput = it
+                if (!it) {
+                    viewModel.updateForm(
+                        viewModel.state.page,
+                        viewModel.state.values.copy(cooldown = null),
+                    )
+                }
+            },
         )
     }
     AnimatedVisibility(showCooldownInput) {
