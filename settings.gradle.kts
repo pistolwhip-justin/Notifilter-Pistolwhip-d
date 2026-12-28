@@ -19,7 +19,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "NotiFilter"
+rootProject.name = "Notifilter Pistolwhip'd"
 include(":app")
 include(":evaluator")
 include(":helper")
