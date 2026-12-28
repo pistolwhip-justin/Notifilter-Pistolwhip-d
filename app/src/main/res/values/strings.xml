@@ -106,8 +106,8 @@
     <string name="pattern_supporting">"Enter a pattern that matches \'%1$s\'. "</string>
     <string name="or">or</string>
     <string name="generate">Generate?</string>
-    <string name="pattern_advice"><![CDATA[Tip: Include keywords but exclude non-essentials. Click <a href=\"https://github.com/BURG3R5/Notifilter Pistolwhip\'d/wiki/Examples\">here↗</a> for examples.]]></string>
-    <string name="expression_advice"><![CDATA[Click <a href=\"https://github.com/BURG3R5/Notifilter Pistolwhip\'d/wiki/Expressions\">here↗</a> to learn about expressions.]]></string>
+    <string name="pattern_advice"><![CDATA[Tip: Include keywords but exclude non-essentials. Click <a href=\"https://github.com/BURG3R5/NotiFilter/wiki/Examples\">here↗</a> for examples.]]></string>
+    <string name="expression_advice"><![CDATA[Click <a href=\"https://github.com/BURG3R5/NotiFilter/wiki/Expressions\">here↗</a> to learn about expressions.]]></string>
     <string name="invalid_regex">Regex pattern contains errors</string>
     <string name="invalid_expression">Expression contains errors</string>
     <string name="pattern_doesnt_match_title">"Regex pattern doesn't match selected notification's title"</string>
@@ -142,7 +142,7 @@
     <string name="replace_long">Replace with custom notification</string>
     <string name="title_template">Title template</string>
     <string name="content_template">Content template</string>
-    <string name="notification_template_advice"><![CDATA[Use ${app}, ${title} and ${content} as placeholders to access data from the original notification. Click <a href=\"https://github.com/BURG3R5/Notifilter Pistolwhip\'d/wiki/Notification-Data\">here↗</a> for more templates.]]></string>
+    <string name="notification_template_advice"><![CDATA[Use ${app}, ${title} and ${content} as placeholders to access data from the original notification. Click <a href=\"https://github.com/BURG3R5/NotiFilter/wiki/Notification-Data\">here↗</a> for more templates.]]></string>
     <string name="replace_notifications_description">Notifilter Pistolwhip\'d dismisses the original notification and sends a new one with your chosen values.</string>
     <string name="read_long">Read content aloud</string>
     <string name="speech_template">Speech template</string>
@@ -191,7 +191,7 @@
     <!-- region AboutScreen -->
     <string name="about">About</string>
     <string name="app_description">" listens to all device notifications and quietly manages those that match your filters."</string>
-    <string name="app_links"><![CDATA[Licensed under <a href=\"https://github.com/BURG3R5/Notifilter Pistolwhip\'d/blob/master/LICENSE\">GPLv3</a><br/>Source code available on <a href=\"https://github.com/BURG3R5/Notifilter Pistolwhip\'d\">GitHub</a><br/>Visit the <a href=\"https://github.com/BURG3R5/Notifilter Pistolwhip\'d/wiki\">project wiki</a> for more]]></string>
+    <string name="app_links"><![CDATA[Licensed under <a href=\"https://github.com/BURG3R5/NotiFilter/blob/master/LICENSE\">GPLv3</a><br/>Source code available on <a href=\"https://github.com/BURG3R5/NotiFilter\">GitHub</a><br/>Visit the <a href=\"https://github.com/BURG3R5/NotiFilter/wiki\">project wiki</a> for more]]></string>
     <string name="app_permissions"><![CDATA[Permissions<small><ul><li>BIND_NOTIFICATION_LISTENER_SERVICE: to listen and react to notifications</li><li>QUERY_ALL_PACKAGES: to search through installed apps while adding filters</li><li>BIND_ACCESSIBILITY_SERVICE: to execute TAP_NOTIFICATION actions, if any</li><li>POST_NOTIFICATIONS: to execute ALERT actions, if any</li><li>ACCESS_NOTIFICATION_POLICY: to execute DISTURB actions, if any</li><li>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: to execute DISMISS_STALE actions, if any</li><li>FOREGROUND_SERVICE_SPECIAL_USE: to optionally promote to the core service to foreground, avoiding aggressive OS optimizations</li></ul>Other permissions may be used by libraries to manage tasks, such as widget updates.</small>]]></string>
     <string name="dev_credit"><![CDATA[Developed by <a href=\"https://github.com/BURG3R5/\">BURG3R5</a>]]></string>
     <!-- endregion -->
