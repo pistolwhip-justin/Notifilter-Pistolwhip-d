@@ -10,6 +10,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
@@ -103,7 +104,7 @@ fun NotificationsScreen(
                                         .weight(1f)
                                         .clickable { intent?.send() },
                                     style = MaterialTheme.typography.titleSmall.copy(
-                                        color = MaterialTheme.colorScheme.primary,
+                                        color = Color.White,
                                         textAlign = TextAlign.Center,
                                     ),
                                 )
