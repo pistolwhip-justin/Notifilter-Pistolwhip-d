@@ -57,7 +57,7 @@ fun SupportingText(viewModel: UpsertFilterViewModel, isPrimaryPattern: Boolean) 
                     "generate",
                     TextLinkStyles(
                         SpanStyle(
-                            MaterialTheme.colorScheme.primary,
+                            androidx.compose.ui.graphics.Color.White,
                             textDecoration = TextDecoration.Underline,
                         ),
                     ),
