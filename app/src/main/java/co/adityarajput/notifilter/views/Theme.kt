@@ -1,15 +1,13 @@
 package co.adityarajput.notifilter.views
 
-import androidx.compose.foundation.isSystemInDarkTheme
+import android.os.Build
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.LocalContext
 import co.adityarajput.notifilter.R
 
 enum class Brightness(val icon: Int, val description: Int) {
@@ -18,49 +16,37 @@ enum class Brightness(val icon: Int, val description: Int) {
     DARK(R.drawable.dark_mode, R.string.dark),
 }
 
-private val LightColorScheme = lightColorScheme(
-    primary = Color(0xFF7C70FF), // Purple
-    secondary = Color(0xFF70FFA4), // Green
-    tertiary = Color(0xFFFF7070), // Red
-)
-
-private val DarkColorScheme = darkColorScheme(
-    primary = Color(0xFF7C70FF), // Purple
-    secondary = Color(0xFF70FFA4), // Green
-    tertiary = Color(0xFFFF7070), // Red
-)
-
-val Orange = Color(0xFFffad7d)
-
-private val Typography = Typography().run {
-    val firaMono = FontFamily(
-        Font(R.font.firamono_regular, FontWeight.Normal),
-        Font(R.font.firamono_medium, FontWeight.Medium),
-        Font(R.font.firamono_bold, FontWeight.Bold),
-    )
-
-    Typography(
-        displayLarge.copy(fontFamily = firaMono),
-        displayMedium.copy(fontFamily = firaMono),
-        displaySmall.copy(fontFamily = firaMono),
-        headlineLarge.copy(fontFamily = firaMono),
-        headlineMedium.copy(fontFamily = firaMono),
-        headlineSmall.copy(fontFamily = firaMono),
-        titleLarge.copy(fontFamily = firaMono),
-        titleMedium.copy(fontFamily = firaMono),
-        titleSmall.copy(fontFamily = firaMono),
-        bodyLarge.copy(fontFamily = firaMono),
-        bodyMedium.copy(fontFamily = firaMono),
-        bodySmall.copy(fontFamily = firaMono),
-        labelLarge.copy(fontFamily = firaMono),
-        labelMedium.copy(fontFamily = firaMono),
-        labelSmall.copy(fontFamily = firaMono),
-    )
-}
+private val Black = Color(0xFF000000)
+private val White = Color(0xFFFFFFFF)
+private val DividerGrey = Color(0xFF666666)
 
 @Composable
-fun Theme(brightness: Brightness = Brightness.SYSTEM, content: @Composable () -> Unit) =
-    MaterialTheme(
-        if (brightness == Brightness.LIGHT || (brightness == Brightness.SYSTEM && !isSystemInDarkTheme())) LightColorScheme else DarkColorScheme,
-        MaterialTheme.shapes, Typography, content,
+fun Theme(brightness: Brightness = Brightness.DARK, content: @Composable () -> Unit) {
+    val context = LocalContext.current
+    val systemScheme = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        dynamicDarkColorScheme(context)
+    } else {
+        darkColorScheme()
+    }
+    val oledScheme = systemScheme.copy(
+        background = Black,
+        surface = Black,
+        surfaceVariant = Black,
+        surfaceTint = Black,
+        surfaceContainerLowest = Black,
+        surfaceContainerLow = Black,
+        surfaceContainer = Black,
+        surfaceContainerHigh = Black,
+        surfaceContainerHighest = Black,
+        onBackground = White,
+        onSurface = White,
+        onSurfaceVariant = White,
+        outline = DividerGrey,
+        outlineVariant = DividerGrey,
     )
+    MaterialTheme(
+        colorScheme = oledScheme,
+        typography = Typography(),
+        content = content,
+    )
+}
