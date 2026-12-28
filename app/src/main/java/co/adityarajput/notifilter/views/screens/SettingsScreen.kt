@@ -34,7 +34,6 @@ import co.adityarajput.notifilter.utils.Permission
 import co.adityarajput.notifilter.utils.isGranted
 import co.adityarajput.notifilter.utils.request
 import co.adityarajput.notifilter.viewmodels.AppearanceViewModel
-import co.adityarajput.notifilter.views.Brightness
 import co.adityarajput.notifilter.views.components.AppBar
 import kotlinx.coroutines.launch
 import java.time.Instant
@@ -252,6 +251,7 @@ fun SettingsScreen(
                     Modifier
                         .fillMaxWidth()
                         .padding(dimensionResource(R.dimen.padding_small)),
+                    border = BorderStroke(3.dp, MaterialTheme.colorScheme.outline),
                 ) {
                     val copySuccess = stringResource(R.string.copy_success)
                     Column(
