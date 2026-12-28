@@ -59,7 +59,6 @@ fun MissingPermissionsDialog(
                         Alignment.CenterVertically,
                     ) {
                         Text(
-                            Modifier.weight(1f),
                             stringResource(
                                 when (permission) {
                                     Permission.ACCESSIBILITY_SERVICE -> R.string.explain_accessibility_service_permission
@@ -69,6 +68,7 @@ fun MissingPermissionsDialog(
                                     else -> 0
                                 },
                             ),
+                            modifier = Modifier.weight(1f),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Normal,
                         )
