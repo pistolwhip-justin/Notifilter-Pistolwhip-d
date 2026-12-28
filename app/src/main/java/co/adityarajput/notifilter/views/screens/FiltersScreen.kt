@@ -10,6 +10,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -106,7 +107,7 @@ fun FiltersScreen(
                         stringResource(R.string.listener_uninitialized),
                         TextLinkStyles(
                             SpanStyle(
-                                MaterialTheme.colorScheme.primary,
+                                Color.White,
                                 textDecoration = TextDecoration.Underline,
                             ),
                         ),
