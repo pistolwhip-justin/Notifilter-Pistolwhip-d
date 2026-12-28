@@ -58,7 +58,7 @@ The repository's [privacy notes](privacy.md) describe the base application's dat
 5. Save the token by itself in a file named `github_token.txt`. In the app, open **Settings → Diagnostic report → Import token file** and select that file.
 6. Delete the plaintext token file from Downloads after importing it. Do not share the token in an issue, report, or chat.
 
-The app stores the imported token encrypted using Android Keystore. It is used only when you explicitly upload a diagnostic report.
+The app stores the imported token encrypted using Android Keystore. It is used only when you explicitly upload a diagnostic report. **Important:** the diagnostic uploader's repository constant was still identified as the former repository slug during the last code review. The repository rename therefore needs a separate diagnostic-code correction and upload test before a new report upload can be relied on; this documentation-only phase does not change that code.
 
 ## 🧪 Reproduce & Submit the Failure
 
