@@ -10,6 +10,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
@@ -54,6 +55,7 @@ fun MissingPermissionsDialog(
                 hasPermissions.forEach { (permission, granted) ->
                     Row(
                         Modifier
+                            .fillMaxWidth()
                             .padding(vertical = dimensionResource(R.dimen.padding_small)),
                         Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
                         Alignment.CenterVertically,
@@ -85,7 +87,7 @@ fun MissingPermissionsDialog(
             if (!hasPermissions.all { it.value }) {
                 TextButton(
                     hidePermanently,
-                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.tertiary),
+                    colors = ButtonDefaults.textButtonColors(contentColor = Color.White),
                 ) { Text(stringResource(R.string.hide_permanently)) }
             } else {
                 TextButton(hideDialog) {
