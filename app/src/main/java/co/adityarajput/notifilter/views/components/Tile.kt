@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import co.adityarajput.notifilter.R
 
@@ -75,7 +76,7 @@ fun Tile(
                 title,
                 style = MaterialTheme.typography.titleMedium,
             )
-            if (dividerBetweenTitleAndContent) HorizontalDivider()
+            if (dividerBetweenTitleAndContent) HorizontalDivider(thickness = 3.dp, color = MaterialTheme.colorScheme.outline)
             if (!preContent.isNullOrEmpty())
                 Text(
                     preContent,
