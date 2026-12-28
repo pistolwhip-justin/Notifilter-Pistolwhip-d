@@ -1,136 +1,105 @@
-# 🔕 NotiFilter — Take Back Your Notifications
+# 🔕 Notifilter Pistolwhip'd — Take Back Your Notifications
 
 ![Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)&nbsp;&nbsp;![Kotlin](https://img.shields.io/badge/Built%20with-Kotlin-7F52FF?logo=kotlin&logoColor=white)&nbsp;&nbsp;![License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)&nbsp;&nbsp;![Fork](https://img.shields.io/badge/Repository-Custom%20Fork-1f425f.svg)
 
-Your notification shade shouldn't feel like another inbox you have to manage. **NotiFilter** lets you decide which notifications deserve your attention and what should happen to the ones that don't.
+Your notification shade shouldn't feel like another inbox you have to manage. **Notifilter Pistolwhip'd** gives you control over which notifications deserve your attention and what happens to the ones that don't.
 
-This repository is a development fork of [BURG3R5/NotiFilter](https://github.com/BURG3R5/NotiFilter). The `dev` branch is the default application-development branch; the separate `diagnostic/samsung-a15-listener-persistence` branch contains the DiagnosticWTF investigation build and its own documentation.
+This is a focused development fork of [BURG3R5/NotiFilter](https://github.com/BURG3R5/NotiFilter). Upstream attribution and GPL-3.0 licensing are preserved.
 
-## 🎭 What is NotiFilter?
+## 🎭 What is it?
 
-NotiFilter is a free, open-source Android application that monitors device notifications and applies user-defined filters and actions. Rules can target notifications using regular expressions and can be scheduled to run at selected times.
-
-The goal is simple: less notification noise, fewer interruptions, and more control over what reaches you.
+An Android application that monitors notifications and applies user-defined filters and actions. Rules can target notifications using regular expressions, specific apps and schedules.
 
 ## ⚙️ Features
 
-- 🎯 **Notification filters** — Match notifications using regular expressions and target specific apps.
-- 🛠️ **Configurable actions** — Choose what happens when a notification matches:
-  - 🚫 Dismiss it.
-  - ✅ Tap it or activate one of its buttons.
-  - ⏳ Delay it, debounce it, or collect it into batches.
-  - 🔇 Mute it or play an alert.
-  - 🔊 Disable Do Not Disturb mode.
-  - 📝 Replace it with a custom notification.
-  - 🗣️ Read it aloud.
-  - ⏲️ Remove it after a delay.
-- ⏰ **Schedules and cooldowns** — Decide when filters run and how often each filter can apply.
-- 🧾 **History** — Keep recently dismissed notifications available for reference and retrieval.
-- 📱 **Home-screen widget** — Send selected notifications to a configurable widget.
-- 📂 **Import and export** — Back up or transfer filters as JSON.
-- 🔐 **Local-first privacy** — Filtering and app data stay on the device; the base application does not request Internet access.
-- 🆓 **No ads or subscriptions** — Free and open source under GPLv3.
+- 🎯 Notification filters using regular expressions and app targeting.
+- 🛠️ Actions including dismiss, tap, delay, batch, mute, alert, replace, read aloud and DND control.
+- ⏰ Schedules and cooldowns.
+- 🧾 Notification history.
+- 📱 Home-screen widgets.
+- 📂 JSON import/export.
+- 🔐 Local-first processing; diagnostic reporting is isolated to its dedicated branch.
 
-Feature availability can depend on Android version, granted permissions, and the specific action configured.
+Feature availability depends on Android version, granted permissions and the configured action.
 
-## 📸 Screenshots
-
-<p align="left">
-  <img alt="NotiFilter filters screen" src="https://github.com/BURG3R5/NotiFilter/blob/dev/metadata/en-US/images/phoneScreenshots/1.png" width="30%">
-  &nbsp;
-  <img alt="NotiFilter notification history" src="https://github.com/BURG3R5/NotiFilter/blob/dev/metadata/en-US/images/phoneScreenshots/2.png" width="30%">
-</p>
-
-## 🚀 Install
-
-For ordinary day-to-day use, prefer the upstream project's established distribution channels:
-
-- [F-Droid](https://f-droid.org/packages/co.adityarajput.notifilter/)
-- [IzzyOnDroid](https://apt.izzysoft.de/packages/co.adityarajput.notifilter)
-- [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/BURG3R5/NotiFilter)
-
-This fork is used for development and testing. Any installable build produced specifically from this fork should be obtained from its [GitHub Releases](https://github.com/pistolwhip-justin/my-NotiFilter/releases) page. A diagnostic/test release is not a substitute for the normal production app.
-
-After installation, Android must grant NotiFilter notification access for filtering to work. Some actions may require additional permissions or system settings.
-
-## 🧰 Build from Source
-
-The project uses Kotlin, Gradle, and the Android Gradle Plugin. The Gradle wrapper is included in the repository.
-
-```bash
-git clone https://github.com/pistolwhip-justin/my-NotiFilter.git
-cd my-NotiFilter
-./gradlew test
-./gradlew assembleRelease
-```
-
-Open the cloned project in Android Studio for the full IDE workflow. Build outputs are generated under the relevant module's `build/outputs/apk/` directory.
-
-The application configuration currently declares:
+## 🖤 Current app identity and appearance
 
 | Setting | Value |
 |---|---|
-| Application ID | `co.adityarajput.notifilter` |
-| Version name | `4.15.1` |
+| Application name | Notifilter Pistolwhip'd |
+| Main development application ID | `co.pistolwhip.notifilter.diag` |
 | Minimum Android | Android 10 (API 29) |
-| Compile / target SDK | 36 |
-| Main language | Kotlin |
+| Target / compile SDK | 36 |
+| UI | OLED black surfaces, white default text, system typography |
+| Controls | Android dynamic system colors where supported |
+| Section dividers | Medium grey, 3dp |
 
-A successful local build does not by itself verify installation or behavior on a physical device.
+The application ID intentionally differs from upstream so the fork can be installed separately. The existing Kotlin namespace is retained.
 
-## 🗂️ Repository Layout
+## 📲 Install
+
+Test builds are published on this repository's [GitHub Releases](https://github.com/pistolwhip-justin/Notifilter-Pistolwhip-d/releases) page. Test/debug-signed APKs are for sideloading and are not production or Play Store releases.
+
+After installation, grant notification access. Some filter actions require additional permissions or Android system settings.
+
+## 🧰 Build from source
+
+The repository includes the Gradle wrapper:
+
+```bash
+./gradlew --no-daemon testDebugUnitTest evaluator:test
+./gradlew --no-daemon assembleDebug
+```
+
+Open the project in Android Studio for the full IDE workflow. APK outputs are under `app/build/outputs/apk/`.
+
+## 🗂️ Repository layout
 
 ```text
-my-NotiFilter/
-├── app/             # Android application
-├── evaluator/       # Notification matching/evaluation logic
-├── helper/          # Shared helper code
-├── metadata/        # Store metadata, icons, and screenshots
-├── gradle/          # Gradle wrapper configuration
-├── privacy.md       # Application privacy notes
-├── README.md        # Project overview, setup, and development guide
-└── settings.gradle.kts
+app/             # Android application and Compose UI
+evaluator/       # Notification matching/evaluation logic
+helper/          # Standalone helper module
+metadata/        # Upstream distribution metadata and historical changelogs
+docs/            # Project overview, requirements, architecture, plan and validation
+diagnostics/     # Diagnostic report submissions on the diagnostic branch
+AGENTS.md        # Repository-specific agent instructions
+CHANGELOG.md     # Fork development changes
+README.md        # Project entry point
 ```
+
+## 🧪 Development tracks
+
+- `dev` — main application development and user-facing changes.
+- [`diagnostic/samsung-a15-listener-persistence`](https://github.com/pistolwhip-justin/Notifilter-Pistolwhip-d/tree/diagnostic/samsung-a15-listener-persistence) — isolated diagnostic instrumentation for listener persistence failures.
+
+The diagnostic branch gathers evidence. It does not claim a root-cause fix or automatic recovery. Keep diagnostic-only code and upload instructions out of the main app unless separately approved.
 
 ## 🔐 Privacy
 
-The base application processes notifications and filter data locally.
+The base application processes notification and filter data locally. Diagnostic reports are a separate, explicitly user-triggered workflow and must not include notification contents or credentials. See [privacy.md](privacy.md) and the branch-specific documentation.
 
-- Features execute on-device.
-- App data is stored on-device.
-- Permissions are requested as needed for enabled features.
-- The base app does not include advertising SDKs, trackers, or telemetry.
-- If a crash occurs, the app may offer an optional ACRA crash report; the user chooses whether to send it.
+## 📚 Project documentation
 
-See the project's [privacy notes](privacy.md) for the upstream privacy description. Diagnostic builds on other branches may add separate, explicitly documented instrumentation and upload behavior; those additions do not describe this default branch.
+- [Project overview](docs/PROJECT_OVERVIEW.md)
+- [Requirements](docs/REQUIREMENTS.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Development plan and readiness gates](docs/DEVELOPMENT_PLAN.md)
+- [Testing and validation](docs/TESTING.md)
+- [Decision register](docs/DECISIONS.md)
+- [Build and release procedure](docs/RELEASE.md)
+- [Agent instructions](AGENTS.md)
 
-## 🧪 Development in This Fork
+## 📜 License and acknowledgments
 
-This repository tracks the upstream NotiFilter application while providing a place for focused development and testing.
+This fork follows the upstream [GNU GPL v3.0](license). The original application is maintained by [BURG3R5](https://github.com/BURG3R5/NotiFilter); this repository preserves upstream notices and attribution.
 
-- Default branch: `dev`
-- Upstream project: [BURG3R5/NotiFilter](https://github.com/BURG3R5/NotiFilter)
-- Diagnostic investigation: [DiagnosticWTF branch](https://github.com/pistolwhip-justin/my-NotiFilter/tree/diagnostic/samsung-a15-listener-persistence)
-- Diagnostic documentation: [DiagnosticWTF README](https://github.com/pistolwhip-justin/my-NotiFilter/blob/diagnostic/samsung-a15-listener-persistence/README.md)
+## ⚠️ Important notes
 
-Changes should stay scoped, preserve existing filtering behavior, and include relevant tests and documentation updates. Keep diagnostic-only code and instructions out of the normal application branch unless they are deliberately approved for production.
-
-## 📜 License
-
-This project is distributed under the [GNU General Public License v3.0](license), following the upstream project's license. See the license file for the complete terms.
-
-## ⚠️ Important Notes
-
-- NotiFilter requires Android notification access; without it, notification filtering cannot operate.
-- Android and device-manufacturer background restrictions can affect long-running notification-listener services.
-- This fork's development builds may differ from upstream releases. Check the release notes and build type before installing.
-- Do not assume a diagnostic build fixes a reported issue unless the fix has been implemented and verified.
-
-## 🙏 Acknowledgments
-
-- [BURG3R5/NotiFilter](https://github.com/BURG3R5/NotiFilter) — upstream application and original implementation.
-- The Android and open-source communities whose tools and libraries make this project possible.
+- Notification access is required for filtering.
+- Android and manufacturer background restrictions can affect long-running listener services.
+- A successful CI build does not prove that installation, UI appearance or long-duration behavior has been verified on a physical device.
+- Do not treat the diagnostic investigation as a fix unless evidence supports that conclusion.
 
 ---
 
-**Last updated:** 2026-11-02
+**Last updated:** 2026-12-28
