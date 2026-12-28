@@ -114,7 +114,7 @@ fun AboutScreen(goBack: () -> Unit) {
                             stringResource(R.string.dev_credit),
                             TextLinkStyles(
                                 SpanStyle(
-                                    MaterialTheme.colorScheme.primary,
+                                    Color.White,
                                     textDecoration = TextDecoration.Underline,
                                 ),
                             ),
