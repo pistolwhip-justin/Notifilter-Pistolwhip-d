@@ -1,0 +1,40 @@
+name: Retrieve exact 4.16.0 release APK for chat attachment
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - dev
+    paths:
+      - .github/workflows/attach-apk-4.16.0.yml
+
+permissions:
+  contents: read
+
+jobs:
+  package-release-asset:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up GitHub CLI
+        run: gh --version
+
+      - name: Download the exact published release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APK_NAME: Notifilter_Pistolwhipd_v4.16.0.apk
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          gh release download v4.16.0 --repo "$GITHUB_REPOSITORY" --pattern "$APK_NAME" --dir release
+          EXPECTED="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v4.16.0" --jq '.assets[] | select(.name == "'"$APK_NAME"'") | .digest')"
+          ACTUAL="sha256:$(sha256sum "release/$APK_NAME" | cut -d ' ' -f 1)"
+          test "$ACTUAL" = "$EXPECTED"
+          echo "Verified downloaded release asset: $ACTUAL"
+
+      - name: Upload exact release APK as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Notifilter-Pistolwhipd-v4.16.0-apk
+          path: release/Notifilter_Pistolwhipd_v4.16.0.apk
+          if-no-files-found: error
+          retention-days: 7
