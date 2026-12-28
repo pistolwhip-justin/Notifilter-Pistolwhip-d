@@ -10,6 +10,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -130,9 +131,9 @@ fun AboutScreen(goBack: () -> Unit) {
 @Composable
 private fun AboutCard(content: @Composable ColumnScope.() -> Unit) {
     Card(
-        Modifier
+        modifier = Modifier
             .fillMaxWidth()
-            .padding(dimensionResource(R.dimen.padding_small))
+            .padding(dimensionResource(R.dimen.padding_small)),
         border = BorderStroke(3.dp, MaterialTheme.colorScheme.outline),
     ) { content() }
 }
