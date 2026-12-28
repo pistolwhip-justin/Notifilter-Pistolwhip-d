@@ -28,7 +28,7 @@ android {
     buildTypes {
         debug {
             
-            resValue("string", "app_name_launcher", "Notifilter Pistolwhip'd")
+            resValue("string", "app_name_launcher", "Notifilter Pistolwhip\\'d")
         }
         create("nightly") {
             isDebuggable = false
@@ -39,7 +39,7 @@ android {
                 "proguard/nightly.pro",
             )
             applicationIdSuffix = ".nightly"
-            resValue("string", "app_name_launcher", "Notifilter Pistolwhip'd")
+            resValue("string", "app_name_launcher", "Notifilter Pistolwhip\\'d")
         }
         release {
             isDebuggable = false
