@@ -1,0 +1,23 @@
+# Decision Register
+
+## D-001 — Keep two development tracks separate
+
+**Decision:** Main application development occurs on `dev`; listener-persistence diagnostics remain on `diagnostic/samsung-a15-listener-persistence`.
+
+**Reason:** Diagnostic instrumentation and optional report upload should not silently become part of the normal app.
+
+**Status:** Active.
+
+## D-002 — Main app package identity
+
+**Decision:** Set the `dev` application ID to `co.pistolwhip.notifilter.diag`; retain the existing Kotlin namespace/source packages and helper module identity.
+
+**Reason:** Give the derivative a separate install identity without unnecessary source/package migrations.
+
+**Status:** Implemented in the current phase; artifact verification required.
+
+## D-003 — OLED/system UI styling
+
+**Decision:** Use pure black surfaces, white default text, system typography, dynamic Android system colors for controls where supported, medium-grey 3dp section dividers, and right-aligned switches in place of permission checkboxes.
+
+**Status:** Current phase; device visual verification required.
