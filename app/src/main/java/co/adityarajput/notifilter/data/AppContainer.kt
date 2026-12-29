@@ -18,7 +18,7 @@ class AppContainer(private val context: Context) {
 
     suspend fun import(json: String) {
         // Decode and validate the complete export before touching the current filters.
-        val importedFilters = Json.decodeFromString<List<Filter>>(json)
+        val importedFilters = FilterImport.decode(json)
         repository.replaceFilters(importedFilters)
     }
 
