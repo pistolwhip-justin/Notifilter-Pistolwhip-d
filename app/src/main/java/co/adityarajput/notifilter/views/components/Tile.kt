@@ -35,6 +35,7 @@ fun Tile(
     dividerBetweenTitleAndContent: Boolean = false,
     enabled: Boolean? = null,
     onEnabledChange: ((Boolean) -> Unit)? = null,
+    trailingActions: @Composable RowScope.() -> Unit = {},
 ) {
     val filterSwitchRow = enabled != null && onEnabledChange != null
     Card(
@@ -82,6 +83,7 @@ fun Tile(
                         checked = enabled == true,
                         onCheckedChange = { onEnabledChange?.invoke(it) },
                     )
+                    trailingActions()
                 }
                 Text(
                     leading,
