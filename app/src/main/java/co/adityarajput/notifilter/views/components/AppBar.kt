@@ -30,7 +30,7 @@ fun AppBar(
             )
         },
         colors = TopAppBarDefaults.topAppBarColors().copy(
-            containerColor = MaterialTheme.colorScheme.primary,
+            containerColor = MaterialTheme.colorScheme.background,
         ),
         navigationIcon = {
             IconButton(leadingIconOnClick) {
