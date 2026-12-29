@@ -9,6 +9,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import org.acra.ACRA
 import org.acra.config.dialog
 import org.acra.config.mailSender
@@ -48,8 +49,12 @@ class NotiFilterApplication : Application() {
         container = AppContainer(this)
 
         if (BuildConfig.DEBUG) {
-            // INFO: While debugging, populate database with demo data for screenshots
-            container.seedDemoData()
+            // Remove the old built-in demo dataset once from existing test installations.
+            val migrationPrefs = getSharedPreferences("notifilter_migrations", MODE_PRIVATE)
+            if (!migrationPrefs.getBoolean("demo_filters_removed_4_16_2", false)) {
+                runBlocking(Dispatchers.IO) { container.removeDemoFiltersIfPresent() }
+                migrationPrefs.edit().putBoolean("demo_filters_removed_4_16_2", true).apply()
+            }
         }
 
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
