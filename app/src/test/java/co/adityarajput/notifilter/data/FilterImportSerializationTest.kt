@@ -25,19 +25,19 @@ class FilterImportSerializationTest {
               {
                 "app": {"name": "Mail", "packageName": "com.example.mail"},
                 "regexPattern": "important",
-                "action": {"type": "BATCH", "batchLength": 3.0},
+                "action": {"type": "co.adityarajput.notifilter.data.models.Action.BATCH", "batchLength": 3.0},
                 "regexTarget": "OR"
               },
               {
                 "app": {"name": "Mail", "packageName": "com.example.mail"},
                 "regexPattern": "alert",
-                "action": {"type": "ALERT", "alertLifespan": 2.0},
+                "action": {"type": "co.adityarajput.notifilter.data.models.Action.ALERT", "alertLifespan": 2.0},
                 "regexTarget": "TITLE"
               },
               {
                 "app": {"name": "Mail", "packageName": "com.example.mail"},
                 "regexPattern": "delay",
-                "action": {"type": "DELAY", "delayLength": 1.5},
+                "action": {"type": "co.adityarajput.notifilter.data.models.Action.DELAY", "delayLength": 1.5},
                 "regexTarget": "CONTENT"
               }
             ]
