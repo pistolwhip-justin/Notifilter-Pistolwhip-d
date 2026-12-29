@@ -7,6 +7,9 @@ Before changing this repository, read the current global development protocols a
 - Keep diagnostic instrumentation isolated from the normal development branch unless explicitly approved.
 - Preserve upstream attribution and GPL-3.0 licensing.
 - Do not change technical identifiers beyond the explicit package identity decision recorded in `docs/DECISIONS.md`.
+- Unless explicitly overridden, apply the global Samsung One UI Settings styling standard (global protocol Section 7.6) across Android screens, including rounded grey-filled sections without outline borders, trailing system-colored switches and separators.
+- Do not seed debug/test installations with demo filters or notification history; preserve user data when cleaning old demo content.
+- Filter import must support current and original upstream exports, validate before mutation, and replace filters transactionally.
 - Update the root README and affected project documents in every phase.
 - Never claim that a build, test, installation, or device behavior is verified without evidence.
 - Publish Android test APKs through immutable GitHub Releases and verify the source commit, APK, and release metadata.
