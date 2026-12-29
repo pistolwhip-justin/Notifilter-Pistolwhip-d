@@ -20,7 +20,7 @@ class FilterImportSerializationTest {
     }
 
     @Test
-    fun malformedJsonIsRejectedBeforeRepositoryMutation() {
+    fun malformedJsonIsRejectedBeforeReplacement() {
         assertFailsWith<SerializationException> {
             Json.decodeFromString<List<Filter>>("{")
         }
