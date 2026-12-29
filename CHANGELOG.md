@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased — One UI styling and import reliability
+## Unreleased — One UI filter management and import compatibility
+
+- Replaced outlined section cards with dark-grey filled One UI surfaces on OLED black.
+- Reduced the main app title, removed the logo beside it, and moved Settings into a three-dot overflow menu after the History action.
+- Replaced filter-row expansion with tap-to-edit and a trailing enable/disable switch; filter deletion is available from the filter's overflow menu.
+- Converted app, match-target, action and delay choices to single-column, mutually exclusive trailing switches.
+- Removed debug demo-data seeding and added a one-time cleanup for the known seeded filter examples in existing test installations.
+- Added compatibility decoding for original upstream JSON exports, including legacy floating-point action durations and the former parameterized ALERT action.
+
+## Previous unreleased — One UI styling and import reliability
 
 - Changed the main app bar to solid OLED black.
 - Changed the launcher icon background from purple to black while retaining its white foreground and monochrome adaptive layer.
