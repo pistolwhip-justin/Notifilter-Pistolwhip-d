@@ -63,6 +63,7 @@ fun FiltersScreen(
         mutableStateOf(NotificationListener.isServiceInitialized)
     }
     var mainMenuExpanded by remember { mutableStateOf(false) }
+    var isAdjustingPriorities by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         while (!isListenerServiceInitialized) {
@@ -105,6 +106,27 @@ fun FiltersScreen(
                                 leadingIcon = {
                                     Icon(
                                         painterResource(R.drawable.settings),
+                                        contentDescription = null,
+                                    )
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        stringResource(
+                                            if (isAdjustingPriorities) R.string.finish_adjusting_priorities
+                                            else R.string.adjust_priorities,
+                                        ),
+                                    )
+                                },
+                                onClick = {
+                                    mainMenuExpanded = false
+                                    if (!isAdjustingPriorities) viewModel.normalizePriorities()
+                                    isAdjustingPriorities = !isAdjustingPriorities
+                                },
+                                leadingIcon = {
+                                    Icon(
+                                        painterResource(R.drawable.format_line_spacing),
                                         contentDescription = null,
                                     )
                                 },
@@ -173,37 +195,46 @@ fun FiltersScreen(
                             viewModel.setFilterEnabled(filter, enabled)
                         },
                         trailingActions = {
-                            Box {
-                                IconButton({ filterMenuExpanded = true }) {
-                                    Icon(
-                                        painterResource(R.drawable.more_vert),
-                                        stringResource(R.string.more_options),
-                                    )
+                            if (isAdjustingPriorities) {
+                                IconButton({ viewModel.updatePriority(filter, true) }) {
+                                    Icon(painterResource(R.drawable.up), stringResource(R.string.move_up))
                                 }
-                                DropdownMenu(
-                                    expanded = filterMenuExpanded,
-                                    onDismissRequest = { filterMenuExpanded = false },
-                                ) {
-                                    if (filter.action is Action.REPLACE) {
+                                IconButton({ viewModel.updatePriority(filter, false) }) {
+                                    Icon(painterResource(R.drawable.down), stringResource(R.string.move_down))
+                                }
+                            } else {
+                                Box {
+                                    IconButton({ filterMenuExpanded = true }) {
+                                        Icon(
+                                            painterResource(R.drawable.more_vert),
+                                            stringResource(R.string.more_options),
+                                        )
+                                    }
+                                    DropdownMenu(
+                                        expanded = filterMenuExpanded,
+                                        onDismissRequest = { filterMenuExpanded = false },
+                                    ) {
+                                        if (filter.action is Action.REPLACE) {
+                                            DropdownMenuItem(
+                                                text = { Text(stringResource(R.string.notification_settings)) },
+                                                onClick = {
+                                                    filterMenuExpanded = false
+                                                    NotificationListener.createReplaceNotificationChannel(
+                                                        filter.id,
+                                                        true,
+                                                    )
+                                                },
+                                            )
+                                        }
                                         DropdownMenuItem(
-                                            text = { Text(stringResource(R.string.notification_settings)) },
+                                            text = { Text(stringResource(R.string.delete)) },
                                             onClick = {
                                                 filterMenuExpanded = false
-                                                NotificationListener.createReplaceNotificationChannel(
-                                                    filter.id,
-                                                    true,
-                                                )
+                                                viewModel.selectedFilter = filter
+                                                viewModel.dialogState = FilterDialogState.DELETE
                                             },
                                         )
                                     }
-                                    DropdownMenuItem(
-                                        text = { Text(stringResource(R.string.delete)) },
-                                        onClick = {
-                                            filterMenuExpanded = false
-                                            viewModel.selectedFilter = filter
-                                            viewModel.dialogState = FilterDialogState.DELETE
-                                        },
-                                    )
                                 }
                             }
                         },
