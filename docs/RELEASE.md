@@ -9,6 +9,12 @@ Use the committed Gradle wrapper and GitHub Actions. The main branch test APK is
 ./gradlew --no-daemon assembleDebug
 ```
 
+## Current candidate
+
+- Next development test release: `4.16.2` (`versionCode` 40).
+- Candidate includes original upstream JSON import compatibility, demo-data cleanup, One UI section surfaces, revised main header and filter-list/creation interactions.
+- Do not mark this candidate released until CI tests, APK assembly, tag-to-source verification and asset checksum verification all pass.
+
 ## Release requirements
 
 - Use a dedicated versioned GitHub Actions workflow for each version.
