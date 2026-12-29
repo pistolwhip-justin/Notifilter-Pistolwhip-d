@@ -412,6 +412,81 @@ private fun PatternPage(viewModel: UpsertFilterViewModel) {
                 viewModel.state.values.copy(queryPattern = it),
             )
         },
+        Modifier.fillMaxWidth(),
+        label = {
+            Text(
+                stringResource(
+                    when (viewModel.state.values.regexTarget) {
+                        RegexTarget.EXPRESSION -> R.string.expression
+                        RegexTarget.AND -> R.string.title_pattern
+                        else -> R.string.notification_pattern
+                    },
+                ),
+            )
+        },
+        placeholder = {
+            Text(
+                stringResource(
+                    if (viewModel.state.values.regexTarget == RegexTarget.EXPRESSION) R.string.expression_placeholder
+                    else R.string.pattern_placeholder,
+                ),
+            )
+        },
+        supportingText = { SupportingText(viewModel, true) },
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+            unfocusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+            disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+        ),
+    )
+    AnimatedVisibility(viewModel.state.values.regexTarget == RegexTarget.AND) {
+        OutlinedTextField(
+            viewModel.state.values.secondaryQueryPattern,
+            {
+                viewModel.updateForm(
+                    viewModel.state.page,
+                    viewModel.state.values.copy(secondaryQueryPattern = it),
+                )
+            },
+            Modifier.fillMaxWidth(),
+            label = { Text(stringResource(R.string.content_pattern)) },
+            placeholder = { Text(stringResource(R.string.pattern_placeholder)) },
+            supportingText = { SupportingText(viewModel, false) },
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                unfocusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+            ),
+        )
+    }
+    Text(
+        AnnotatedString.fromHtml(
+            stringResource(
+                if (viewModel.state.values.regexTarget == RegexTarget.EXPRESSION) R.string.expression_advice
+                else R.string.pattern_advice,
+            ),
+            TextLinkStyles(
+                SpanStyle(
+                    MaterialTheme.colorScheme.primary,
+                    textDecoration = TextDecoration.Underline,
+                ),
+            ),
+        ),
+        style = MaterialTheme.typography.labelLarge,
+        fontWeight = FontWeight.Normal,
+    )
+    if (viewModel.state.error == FormError.INVALID_NOTIFICATION_REGEX) ErrorText(R.string.invalid_regex)
+    if (viewModel.state.error == FormError.INVALID_EXPRESSION) ErrorText(R.string.invalid_expression)
+    viewModel.state.warnings.forEach { WarningText(it.description) }
+}
+
+private val permissions = listOf(
+    Permission.ACCESSIBILITY_SERVICE,
+    Permission.POST_NOTIFICATIONS,
+    Permission.NOTIFICATION_POLICY,
+    Permission.SCHEDULE_EXACT_ALARM,
+)
+
 @Composable
 private fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
     val context = LocalContext.current
