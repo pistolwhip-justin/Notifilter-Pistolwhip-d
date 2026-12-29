@@ -28,13 +28,18 @@ Automated compilation does not verify device behavior. On a target Samsung devic
 
 - installation alongside the upstream app (new application ID);
 - Settings > Apps and launcher display name;
-- One UI Settings-style headers, overflow menus, grouped settings surfaces, title/description hierarchy, spacing and trailing switches with separators;
+- One UI Settings-style headers, overflow menus, grouped dark-grey filled surfaces without outline borders, title/description hierarchy, spacing and trailing switches with separators;
+- fresh debug install has no demo filters; upgrade cleanup removes the known seeded examples without clearing unrelated user-created filters;
+- filter title tap opens edit; trailing enable switch updates enabled state; contextual overflow delete confirms and removes the selected filter;
+- main header has no logo, smaller title, History action before the three-dot Settings menu;
+- app, match-target, action and delay options are single-column exclusive switches, with exactly one active selection per category;
 - OLED-black screens, white text, divider styling and system-themed switches;
 - black-and-white launcher icon in standard and themed-icon modes;
 - notification access, permission prompts and filter behavior;
 - export a filter set and import it into a clean test state;
 - attempt to import malformed JSON and verify the app remains open and existing filters remain unchanged;
-- import a valid export and verify all filters are restored;
+- import a valid current-fork export and verify all filters are restored;
+- import a valid original-upstream export containing floating-point action values and the former parameterized ALERT action; verify converted filters retain their expected behavior;
 - history, widgets and notification actions;
 - listener persistence over an extended period.
 
