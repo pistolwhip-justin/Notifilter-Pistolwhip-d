@@ -162,6 +162,7 @@ fun SettingsScreen(
                     border = BorderStroke(3.dp, MaterialTheme.colorScheme.outline),
                 ) {
                     val importSuccess = stringResource(R.string.import_success)
+                    val importFailed = stringResource(R.string.import_failed)
                     val exportSuccess = stringResource(R.string.export_success)
                     val appNameAndVersion =
                         "${stringResource(R.string.app_name)}_${BuildConfig.VERSION_NAME}"
@@ -173,11 +174,17 @@ fun SettingsScreen(
                             uri
                                 ?.let { context.contentResolver.openInputStream(it) }
                                 ?.use {
-                                    appContainer.import(it.bufferedReader().readText())
-                                    goBack()
-                                    Toast
-                                        .makeText(context, importSuccess, Toast.LENGTH_SHORT)
-                                        .show()
+                                    try {
+                                        appContainer.import(it.bufferedReader().readText())
+                                        goBack()
+                                        Toast
+                                            .makeText(context, importSuccess, Toast.LENGTH_SHORT)
+                                            .show()
+                                    } catch (_: Exception) {
+                                        Toast
+                                            .makeText(context, importFailed, Toast.LENGTH_LONG)
+                                            .show()
+                                    }
                                 }
                         }
                     }
