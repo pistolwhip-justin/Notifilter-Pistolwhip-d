@@ -51,6 +51,11 @@ class Repository(
 
     suspend fun deleteFilters() = filterDao.deleteAll()
 
+    suspend fun removeDemoFiltersIfPresent() {
+        // A handful of exact sample signatures distinguishes the old demo dataset from user data.
+        if (filterDao.countDemoFilters() >= 6) filterDao.deleteDemoFilters()
+    }
+
     suspend fun replaceFilters(filters: List<Filter>) = filterDao.replaceAll(filters)
 
     suspend fun deleteNotifications() {
