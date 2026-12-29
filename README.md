@@ -17,7 +17,7 @@ An Android application that monitors notifications and applies user-defined filt
 - ⏰ Schedules and cooldowns.
 - 🧾 Notification history.
 - 📱 Home-screen widgets.
-- 📂 JSON import/export.
+- 📂 JSON import/export with validation before replacement and transactional filter updates; invalid files leave existing filters intact.
 - 🔐 Local-first processing; diagnostic reporting is isolated to its dedicated branch.
 
 Feature availability depends on Android version, granted permissions and the configured action.
@@ -30,11 +30,11 @@ Feature availability depends on Android version, granted permissions and the con
 | Main development application ID | `co.pistolwhip.notifilter.diag` |
 | Minimum Android | Android 10 (API 29) |
 | Target / compile SDK | 36 |
-| UI | OLED black surfaces, white default text, system typography |
-| Controls | Android dynamic system colors where supported |
+| UI | Samsung One UI Settings layout, OLED-black page surfaces, grouped dark-grey settings, white text, system typography |
+| Controls | One UI-style trailing switches, separators and Android dynamic system colors |
 | Section dividers | Medium grey, 3dp |
 
-The application ID intentionally differs from upstream so the fork can be installed separately. The existing Kotlin namespace is retained.
+The application ID intentionally differs from upstream so the fork can be installed separately. The existing Kotlin namespace is retained. The default Android design reference is Samsung One UI Settings: page headers and overflow menus, grouped dark-grey surfaces, setting-title/description hierarchy, trailing system-colored switches with separators, and system typography/spacing.
 
 ## 📲 Install
 
