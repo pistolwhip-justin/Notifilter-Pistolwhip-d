@@ -20,6 +20,7 @@ private val Black = Color(0xFF000000)
 private val White = Color(0xFFFFFFFF)
 private val DividerGrey = Color(0xFF666666)
 private val SettingsSurface = Color(0xFF1B1B1D)
+private val SecondaryTextGrey = Color(0xFFB3B3B3)
 
 @Composable
 fun Theme(brightness: Brightness = Brightness.DARK, content: @Composable () -> Unit) {
@@ -53,7 +54,7 @@ fun Theme(brightness: Brightness = Brightness.DARK, content: @Composable () -> U
         surfaceContainerHighest = SettingsSurface,
         onBackground = White,
         onSurface = White,
-        onSurfaceVariant = White,
+        onSurfaceVariant = SecondaryTextGrey,
         outline = DividerGrey,
         outlineVariant = DividerGrey,
     )
