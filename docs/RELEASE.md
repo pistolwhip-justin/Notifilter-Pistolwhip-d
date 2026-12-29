@@ -11,7 +11,7 @@ Use the committed Gradle wrapper and GitHub Actions. The main branch test APK is
 
 ## Current candidate
 
-- Next development test release: `4.16.2` (`versionCode` 40).
+- Next development test release: `4.16.3` (`versionCode` 41).
 - Candidate includes original upstream JSON import compatibility, demo-data cleanup, One UI section surfaces, revised main header and filter-list/creation interactions.
 - Do not mark this candidate released until CI tests, APK assembly, tag-to-source verification and asset checksum verification all pass.
 
