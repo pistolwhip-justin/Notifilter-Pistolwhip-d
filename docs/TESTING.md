@@ -28,9 +28,14 @@ Automated compilation does not verify device behavior. On a target Samsung devic
 
 - installation alongside the upstream app (new application ID);
 - Settings > Apps and launcher display name;
+- One UI Settings-style headers, overflow menus, grouped settings surfaces, title/description hierarchy, spacing and trailing switches with separators;
 - OLED-black screens, white text, divider styling and system-themed switches;
+- black-and-white launcher icon in standard and themed-icon modes;
 - notification access, permission prompts and filter behavior;
-- import/export, history, widgets and notification actions;
+- export a filter set and import it into a clean test state;
+- attempt to import malformed JSON and verify the app remains open and existing filters remain unchanged;
+- import a valid export and verify all filters are restored;
+- history, widgets and notification actions;
 - listener persistence over an extended period.
 
 Record device model, Android version, test steps and results without recording notification contents.
