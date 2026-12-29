@@ -15,7 +15,7 @@
 - App surfaces use an OLED-black (#000000) background and white default text.
 - Typography uses the Android/system default font family.
 - Android dynamic system colors are used for Material controls where supported.
-- Section dividers use medium grey with 3dp thickness.
+- Section separators use subtle medium grey 1dp lines where needed; section cards themselves have no outline border and use a dark-grey fill.
 - Permission checkboxes are replaced by right-aligned Material switches; granted permissions are represented as enabled and unavailable for toggling.
 - Launcher icon uses a black-and-white treatment and provides a monochrome layer for system themed icons.
 - App screens follow the Samsung One UI Settings visual pattern unless a screen-specific requirement overrides it: Settings-style page header and overflow menu, section headings above grouped dark-grey surfaces, setting title/description hierarchy, trailing system-colored switches separated by a short vertical divider, system typography and consistent margins/spacing.
