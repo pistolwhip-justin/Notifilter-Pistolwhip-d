@@ -901,7 +901,7 @@ private fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
             }
         }
     }
-    HorizontalDivider(thickness = 3.dp, color = MaterialTheme.colorScheme.outline)
+    HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
     Text(
         stringResource(R.string.display_options),
         style = MaterialTheme.typography.titleSmall,
