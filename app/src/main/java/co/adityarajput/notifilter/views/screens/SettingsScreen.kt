@@ -115,6 +115,7 @@ fun SettingsScreen(
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         }
+                        VerticalDivider(Modifier.height(32.dp), thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
                         Switch(
                             isInvincible,
                             { context.request(Permission.UNRESTRICTED_BACKGROUND_USAGE, it) },
@@ -140,6 +141,7 @@ fun SettingsScreen(
                             )
                         }
                         val toastText = stringResource(R.string.listener_uninitialized)
+                        VerticalDivider(Modifier.height(32.dp), thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
                         Switch(
                             isRunningInForeground,
                             {
