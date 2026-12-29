@@ -165,6 +165,34 @@ fun UpsertFilterScreen(
 }
 
 @Composable
+private fun SwitchOptionRow(
+    label: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable { onCheckedChange(!checked) },
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            label,
+            Modifier.weight(1f),
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.Normal,
+        )
+        VerticalDivider(
+            Modifier.height(32.dp),
+            thickness = 1.dp,
+            color = MaterialTheme.colorScheme.outline,
+        )
+        Switch(checked = checked, onCheckedChange = onCheckedChange)
+    }
+}
+
+@Composable
 private fun ZapperPage(viewModel: UpsertFilterViewModel) {
     if (viewModel.allPackages.isEmpty()) {
         Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
@@ -320,37 +348,29 @@ private fun PackagePage(viewModel: UpsertFilterViewModel) {
             }
         }
     }
-    FlowRow(
+    Column(
         Modifier.verticalScroll(rememberScrollState()),
-        Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
-        Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
     ) {
-        apps.forEach {
-            FilterChip(
-                it == viewModel.state.values.app,
-                {
+        apps.forEach { app ->
+            SwitchOptionRow(
+                app.name,
+                app == viewModel.state.values.app,
+            ) { checked ->
+                if (checked) {
                     viewModel.updateForm(
                         FormPage.PATTERN,
-                        viewModel.state.values.copy(app = it),
+                        viewModel.state.values.copy(app = app),
                     )
-                },
-                { Text(it.name) },
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = MaterialTheme.colorScheme.primary,
-                    selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-                    disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                ),
-            )
+                }
+            }
         }
-        if (!searchFinished)
-            FilterChip(
-                false,
-                { visibleItemsCount += 10 },
-                { Text("...") },
-                colors = FilterChipDefaults.filterChipColors(
-                    disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                ),
-            )
+        if (!searchFinished) {
+            TextButton(
+                onClick = { visibleItemsCount += 10 },
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text(stringResource(R.string.show_more)) }
+        }
     }
 }
 
@@ -361,64 +381,28 @@ private fun PatternPage(viewModel: UpsertFilterViewModel) {
         style = MaterialTheme.typography.titleMedium,
         fontWeight = FontWeight.Normal,
     )
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        RadioButton(
-            viewModel.state.values.regexTarget != RegexTarget.EXPRESSION,
-            null,
-            Modifier.padding(horizontal = dimensionResource(R.dimen.padding_small)),
-        )
-        Text(
-            stringResource(R.string.search_text),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Normal,
-        )
-    }
-    FlowRow(verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))) {
-        RegexTarget.entries.forEach {
-            if (it.description != null)
-                Row(
-                    Modifier
-                        .fillMaxWidth(0.5f)
-                        .selectable((it == viewModel.state.values.regexTarget)) {
-                            viewModel.updateForm(
-                                viewModel.state.page,
-                                viewModel.state.values.copy(regexTarget = it),
-                            )
-                        },
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    RadioButton(
-                        (it == viewModel.state.values.regexTarget),
-                        null,
-                        Modifier.padding(horizontal = dimensionResource(R.dimen.padding_medium)),
-                    )
-                    Text(
-                        stringResource(it.description),
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Normal,
-                    )
-                }
+    Text(
+        stringResource(R.string.search_text),
+        style = MaterialTheme.typography.titleSmall,
+        fontWeight = FontWeight.Medium,
+    )
+    RegexTarget.entries.forEach { target ->
+        val label = if (target == RegexTarget.EXPRESSION) {
+            stringResource(R.string.use_expression)
+        } else {
+            stringResource(target.description!!)
         }
-    }
-    Row(
-        Modifier.selectable(viewModel.state.values.regexTarget == RegexTarget.EXPRESSION) {
-            viewModel.updateForm(
-                viewModel.state.page,
-                viewModel.state.values.copy(regexTarget = RegexTarget.EXPRESSION),
-            )
-        },
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        RadioButton(
-            viewModel.state.values.regexTarget == RegexTarget.EXPRESSION,
-            null,
-            Modifier.padding(horizontal = dimensionResource(R.dimen.padding_small)),
-        )
-        Text(
-            stringResource(R.string.use_expression),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Normal,
-        )
+        SwitchOptionRow(
+            label,
+            viewModel.state.values.regexTarget == target,
+        ) { checked ->
+            if (checked) {
+                viewModel.updateForm(
+                    viewModel.state.page,
+                    viewModel.state.values.copy(regexTarget = target),
+                )
+            }
+        }
     }
     OutlinedTextField(
         viewModel.state.values.queryPattern,
@@ -428,81 +412,6 @@ private fun PatternPage(viewModel: UpsertFilterViewModel) {
                 viewModel.state.values.copy(queryPattern = it),
             )
         },
-        Modifier.fillMaxWidth(),
-        label = {
-            Text(
-                stringResource(
-                    when (viewModel.state.values.regexTarget) {
-                        RegexTarget.EXPRESSION -> R.string.expression
-                        RegexTarget.AND -> R.string.title_pattern
-                        else -> R.string.notification_pattern
-                    },
-                ),
-            )
-        },
-        placeholder = {
-            Text(
-                stringResource(
-                    if (viewModel.state.values.regexTarget == RegexTarget.EXPRESSION) R.string.expression_placeholder
-                    else R.string.pattern_placeholder,
-                ),
-            )
-        },
-        supportingText = { SupportingText(viewModel, true) },
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-            unfocusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-            disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-        ),
-    )
-    AnimatedVisibility(viewModel.state.values.regexTarget == RegexTarget.AND) {
-        OutlinedTextField(
-            viewModel.state.values.secondaryQueryPattern,
-            {
-                viewModel.updateForm(
-                    viewModel.state.page,
-                    viewModel.state.values.copy(secondaryQueryPattern = it),
-                )
-            },
-            Modifier.fillMaxWidth(),
-            label = { Text(stringResource(R.string.content_pattern)) },
-            placeholder = { Text(stringResource(R.string.pattern_placeholder)) },
-            supportingText = { SupportingText(viewModel, false) },
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-                unfocusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-                disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-            ),
-        )
-    }
-    Text(
-        AnnotatedString.fromHtml(
-            stringResource(
-                if (viewModel.state.values.regexTarget == RegexTarget.EXPRESSION) R.string.expression_advice
-                else R.string.pattern_advice,
-            ),
-            TextLinkStyles(
-                SpanStyle(
-                    Color.White,
-                    textDecoration = TextDecoration.Underline,
-                ),
-            ),
-        ),
-        style = MaterialTheme.typography.labelLarge,
-        fontWeight = FontWeight.Normal,
-    )
-    if (viewModel.state.error == FormError.INVALID_NOTIFICATION_REGEX) ErrorText(R.string.invalid_regex)
-    if (viewModel.state.error == FormError.INVALID_EXPRESSION) ErrorText(R.string.invalid_expression)
-    viewModel.state.warnings.forEach { WarningText(it.description) }
-}
-
-private val permissions = listOf(
-    Permission.ACCESSIBILITY_SERVICE,
-    Permission.POST_NOTIFICATIONS,
-    Permission.NOTIFICATION_POLICY,
-    Permission.SCHEDULE_EXACT_ALARM,
-)
-
 @Composable
 private fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
     val context = LocalContext.current
@@ -535,27 +444,16 @@ private fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
         fontWeight = FontWeight.Normal,
     )
     Action.entries.forEach {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .selectable((it == viewModel.state.values.action)) {
-                    viewModel.updateForm(
-                        viewModel.state.page,
-                        viewModel.state.values.copy(action = it),
-                    )
-                },
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            RadioButton(
-                viewModel.state.values.action.isOfType(it),
-                null,
-                Modifier.padding(horizontal = dimensionResource(R.dimen.padding_small)),
-            )
-            Text(
-                it.description(),
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Normal,
-            )
+        SwitchOptionRow(
+            it.description(),
+            viewModel.state.values.action.isOfType(it),
+        ) { checked ->
+            if (checked) {
+                viewModel.updateForm(
+                    viewModel.state.page,
+                    viewModel.state.values.copy(action = it),
+                )
+            }
         }
         AnimatedVisibility(
             it is Action.TAP_NOTIFICATION
@@ -628,49 +526,27 @@ private fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
             ) {
                 val useDelayFor =
                     (viewModel.state.values.action as? Action.DELAY)?.delayLength != null
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .selectable(!useDelayFor) {
-                            viewModel.updateForm(
-                                viewModel.state.page,
-                                viewModel.state.values.copy(action = Action.DELAY()),
-                            )
-                        },
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    RadioButton(
-                        !useDelayFor,
-                        null,
-                        Modifier.padding(horizontal = dimensionResource(R.dimen.padding_small)),
-                    )
-                    Text(
-                        stringResource(R.string.delay_while_active),
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Normal,
-                    )
+                SwitchOptionRow(
+                    stringResource(R.string.delay_while_active),
+                    !useDelayFor,
+                ) { checked ->
+                    if (checked) {
+                        viewModel.updateForm(
+                            viewModel.state.page,
+                            viewModel.state.values.copy(action = Action.DELAY()),
+                        )
+                    }
                 }
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .selectable(useDelayFor) {
-                            viewModel.updateForm(
-                                viewModel.state.page,
-                                viewModel.state.values.copy(action = Action.DELAY(5)),
-                            )
-                        },
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    RadioButton(
-                        useDelayFor,
-                        null,
-                        Modifier.padding(horizontal = dimensionResource(R.dimen.padding_small)),
-                    )
-                    Text(
-                        stringResource(R.string.delay_for),
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Normal,
-                    )
+                SwitchOptionRow(
+                    stringResource(R.string.delay_for),
+                    useDelayFor,
+                ) { checked ->
+                    if (checked) {
+                        viewModel.updateForm(
+                            viewModel.state.page,
+                            viewModel.state.values.copy(action = Action.DELAY(5)),
+                        )
+                    }
                 }
                 AnimatedVisibility(useDelayFor) {
                     IntegerInput(
