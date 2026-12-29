@@ -40,9 +40,9 @@ import co.adityarajput.notifilter.views.components.AppBar
 import co.adityarajput.notifilter.views.components.ManageFilterDialog
 import co.adityarajput.notifilter.views.components.MissingPermissionsDialog
 import co.adityarajput.notifilter.views.components.Tile
-import kotlinx.coroutines.delay
 import kotlinx.serialization.json.Json
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.delay
 
 @Composable
 fun FiltersScreen(
@@ -59,10 +59,10 @@ fun FiltersScreen(
     var showMissingPermissionsDialog by remember {
         mutableStateOf(Preferences.showMissingPermissionsDialog)
     }
-    var isAdjustingPriorities by remember { mutableStateOf(false) }
     var isListenerServiceInitialized by remember {
         mutableStateOf(NotificationListener.isServiceInitialized)
     }
+    var mainMenuExpanded by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         while (!isListenerServiceInitialized) {
@@ -73,22 +73,47 @@ fun FiltersScreen(
 
     Scaffold(
         topBar = {
-            AppBar(stringResource(R.string.app_name), false) {
-                IconButton(goToSettingsScreen) {
-                    Icon(
-                        painterResource(R.drawable.settings),
-                        stringResource(R.string.settings),
-                        tint = MaterialTheme.colorScheme.onSurface,
-                    )
-                }
-                IconButton(goToNotificationsScreen) {
-                    Icon(
-                        painterResource(R.drawable.history),
-                        stringResource(R.string.history),
-                        tint = MaterialTheme.colorScheme.onSurface,
-                    )
-                }
-            }
+            AppBar(
+                stringResource(R.string.app_name),
+                false,
+                actions = {
+                    IconButton(goToNotificationsScreen) {
+                        Icon(
+                            painterResource(R.drawable.history),
+                            stringResource(R.string.history),
+                            tint = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                    Box {
+                        IconButton({ mainMenuExpanded = true }) {
+                            Icon(
+                                painterResource(R.drawable.more_vert),
+                                stringResource(R.string.settings),
+                                tint = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                        DropdownMenu(
+                            expanded = mainMenuExpanded,
+                            onDismissRequest = { mainMenuExpanded = false },
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.settings)) },
+                                onClick = {
+                                    mainMenuExpanded = false
+                                    goToSettingsScreen()
+                                },
+                                leadingIcon = {
+                                    Icon(
+                                        painterResource(R.drawable.settings),
+                                        contentDescription = null,
+                                    )
+                                },
+                            )
+                        }
+                    }
+                },
+                showNavigationIcon = false,
+            )
         },
         floatingActionButton = {
             FloatingActionButton(
@@ -117,10 +142,7 @@ fun FiltersScreen(
                 )
             }
         } else if (state.value.filters!!.isEmpty()) {
-            Box(
-                Modifier.fillMaxSize(),
-                Alignment.Center,
-            ) {
+            Box(Modifier.fillMaxSize(), Alignment.Center) {
                 Text(
                     stringResource(R.string.no_filters),
                     textAlign = TextAlign.Center,
@@ -134,122 +156,65 @@ fun FiltersScreen(
                     .padding(dimensionResource(R.dimen.padding_small))
                     .fillMaxSize(),
             ) {
-                items(state.value.filters!!, { it.id }) {
+                items(state.value.filters!!, { it.id }) { filter ->
+                    var filterMenuExpanded by remember(filter.id) { mutableStateOf(false) }
                     Tile(
-                        it.title,
-                        it.action.verb(),
-                        if (it.app == Any) stringResource(R.string.any_app)
-                        else it.app.name.getFirst(30),
-                        if (!it.enabled) stringResource(R.string.filter_disabled)
-                        else if (!it.historyEnabled) stringResource(R.string.history_disabled)
-                        else pluralStringResource(R.plurals.hit, it.hits, it.hits),
-                        it.schedule.description,
-                        {
-                            if (viewModel.selectedFilter == it) viewModel.selectedFilter = null
-                            else viewModel.selectedFilter = it
+                        title = filter.title,
+                        content = filter.action.verb(),
+                        leading = if (filter.app == Any) stringResource(R.string.any_app)
+                        else filter.app.name.getFirst(30),
+                        trailing = if (!filter.enabled) stringResource(R.string.filter_disabled)
+                        else if (!filter.historyEnabled) stringResource(R.string.history_disabled)
+                        else pluralStringResource(R.plurals.hit, filter.hits, filter.hits),
+                        preContent = filter.schedule.description,
+                        onClick = { goToUpsertFilterScreen(Json.encodeToString(filter)) },
+                        enabled = filter.enabled,
+                        onEnabledChange = { enabled ->
+                            viewModel.setFilterEnabled(filter, enabled)
                         },
-                        null,
-                        {
-                            if (!isAdjustingPriorities) {
-                                IconButton(
-                                    {
-                                        viewModel.normalizePriorities()
-                                        isAdjustingPriorities = true
-                                    },
-                                ) {
+                        trailingActions = {
+                            Box {
+                                IconButton({ filterMenuExpanded = true }) {
                                     Icon(
-                                        painterResource(R.drawable.format_line_spacing),
-                                        stringResource(R.string.adjust_priorities),
+                                        painterResource(R.drawable.more_vert),
+                                        stringResource(R.string.more_options),
                                     )
                                 }
-                                if (it.action is Action.REPLACE)
-                                    IconButton(
-                                        {
-                                            NotificationListener.createReplaceNotificationChannel(
-                                                it.id,
-                                                true,
-                                            )
-                                        },
-                                    ) {
-                                        Icon(
-                                            painterResource(R.drawable.notification_settings),
-                                            stringResource(R.string.adjust_priorities),
+                                DropdownMenu(
+                                    expanded = filterMenuExpanded,
+                                    onDismissRequest = { filterMenuExpanded = false },
+                                ) {
+                                    if (filter.action is Action.REPLACE) {
+                                        DropdownMenuItem(
+                                            text = { Text(stringResource(R.string.notification_settings)) },
+                                            onClick = {
+                                                filterMenuExpanded = false
+                                                NotificationListener.createReplaceNotificationChannel(
+                                                    filter.id,
+                                                    true,
+                                                )
+                                            },
                                         )
                                     }
-                                IconButton(
-                                    {
-                                        viewModel.dialogState = FilterDialogState.TOGGLE_HISTORY
-                                    },
-                                ) {
-                                    Icon(
-                                        painterResource(R.drawable.manage_history),
-                                        stringResource(
-                                            R.string.toggle_history,
-                                            it.historyEnabled.getToggleString(),
-                                        ),
-                                    )
-                                }
-                                IconButton(
-                                    {
-                                        viewModel.dialogState = FilterDialogState.TOGGLE_FILTER
-                                    },
-                                ) {
-                                    Icon(
-                                        if (it.enabled) painterResource(R.drawable.archive)
-                                        else painterResource(R.drawable.unarchive),
-                                        stringResource(
-                                            R.string.toggle_filter,
-                                            it.enabled.getToggleString(),
-                                        ),
-                                    )
-                                }
-                                IconButton({ goToUpsertFilterScreen(Json.encodeToString(it)) }) {
-                                    Icon(
-                                        painterResource(R.drawable.edit),
-                                        stringResource(R.string.edit_filter),
-                                    )
-                                }
-                                IconButton(
-                                    { viewModel.dialogState = FilterDialogState.DELETE },
-                                    colors = IconButtonDefaults.iconButtonColors(
-                                        contentColor = MaterialTheme.colorScheme.tertiary,
-                                    ),
-                                ) {
-                                    Icon(
-                                        painterResource(R.drawable.delete),
-                                        stringResource(R.string.delete),
-                                    )
-                                }
-                            } else {
-                                IconButton({ viewModel.updatePriority(it, true) }) {
-                                    Icon(
-                                        painterResource(R.drawable.up),
-                                        stringResource(R.string.move_up),
-                                    )
-                                }
-                                IconButton({ viewModel.updatePriority(it, false) }) {
-                                    Icon(
-                                        painterResource(R.drawable.down),
-                                        stringResource(R.string.move_down),
-                                    )
-                                }
-                                IconButton({ isAdjustingPriorities = false }) {
-                                    Icon(
-                                        painterResource(R.drawable.check),
-                                        stringResource(R.string.save),
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.delete)) },
+                                        onClick = {
+                                            filterMenuExpanded = false
+                                            viewModel.selectedFilter = filter
+                                            viewModel.dialogState = FilterDialogState.DELETE
+                                        },
                                     )
                                 }
                             }
                         },
-                        isAdjustingPriorities || viewModel.selectedFilter == it,
-                        true,
                     )
                 }
                 item { Box(Modifier.height(100.dp)) {} }
             }
         }
-        if (viewModel.selectedFilter != null && viewModel.dialogState != null)
+        if (viewModel.selectedFilter != null && viewModel.dialogState != null) {
             ManageFilterDialog(viewModel)
+        }
         if (!hasPermissions.all { it.value } && showMissingPermissionsDialog) {
             MissingPermissionsDialog(
                 hasPermissions.filter { !it.value }.keys,
