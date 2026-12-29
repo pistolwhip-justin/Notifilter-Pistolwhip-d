@@ -1,0 +1,115 @@
+name: Notifilter Pistolwhip'd 4.16.3 test release — One UI and import reliability fixes
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - dev
+    paths:
+      - .github/workflows/release-4.16.3.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: notifilter-release-4.16.3
+  cancel-in-progress: true
+
+jobs:
+  build-test-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact source commit
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Check for an existing immutable release
+        id: release_guard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: v4.16.3
+          APK_NAME: Notifilter_Pistolwhipd_v4.16.3.apk
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            count="$(gh release view "$TAG" --json assets --jq '.assets | map(select(.name == "'"$APK_NAME"'")) | length')"
+            if [ "$count" = "1" ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "Release $TAG and its expected APK already exist; leaving them unchanged."
+            else
+              echo "::error::Release $TAG exists but is incomplete or inconsistent."
+              exit 1
+            fi
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run automated tests
+        if: steps.release_guard.outputs.skip != 'true'
+        run: ./gradlew --no-daemon testDebugUnitTest evaluator:test
+
+      - name: Assemble test APK
+        if: steps.release_guard.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          ./gradlew --no-daemon assembleDebug
+          mkdir -p release
+          cp app/build/outputs/apk/debug/app-debug.apk release/Notifilter_Pistolwhipd_v4.16.3.apk
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort | tail -n 1)"
+          "$AAPT" dump badging release/Notifilter_Pistolwhipd_v4.16.3.apk | tee release/badging.txt
+          grep -F "package: name='co.pistolwhip.notifilter.diag'" release/badging.txt
+          grep -F "application-label:'Notifilter Pistolwhip'd'" release/badging.txt
+          sha256sum release/Notifilter_Pistolwhipd_v4.16.3.apk | tee release/SHA256SUMS.txt
+
+      - name: Publish immutable versioned GitHub Release
+        if: steps.release_guard.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: v4.16.3
+        run: |
+          set -euo pipefail
+          cat > release-notes.md <<'EOF'
+          ## Notifilter Pistolwhip'd 4.16.3 — test build
+
+          - Section cards now use rounded dark-grey fills without outline borders on OLED black.
+          - Main screen title is smaller, the leading logo is removed, History appears before the three-dot Settings menu, and filter rows no longer expand.
+          - Filter titles open the editor; each filter has a trailing enable/disable switch and a contextual overflow menu for deletion and replacement-channel settings. Priority adjustment remains available from the main overflow menu.
+          - App selection, match targets, actions and delay modes use single-column exclusive switches with a subtle 1dp separator before each trailing switch.
+          - Removed automatic debug demo-data seeding and added one-time cleanup for the known legacy demo filter set.
+          - Filter imports now accept original upstream exports, including floating-point action values and the former parameterized ALERT action, as well as current fork exports.
+          - Import decoding completes before an atomic replacement; invalid files leave existing filters untouched.
+
+          **Signing:** Android debug key; intended for sideload testing, not production distribution.
+          **Device validation:** Physical-device installation, UI appearance, notification filtering and long-duration listener behavior remain to be verified.
+          EOF
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "Notifilter Pistolwhip'd 4.16.3" --notes-file release-notes.md release/Notifilter_Pistolwhipd_v4.16.3.apk release/SHA256SUMS.txt
+
+      - name: Verify release tag and asset checksum
+        if: steps.release_guard.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: v4.16.3
+          APK_NAME: Notifilter_Pistolwhipd_v4.16.3.apk
+        run: |
+          set -euo pipefail
+          REF="tags/$TAG"
+          OBJECT="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/$REF" --jq '.object.sha')"
+          TYPE="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/$REF" --jq '.object.type')"
+          if [ "$TYPE" = "tag" ]; then
+            TAG_SHA="$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$OBJECT" --jq '.object.sha')"
+          else
+            TAG_SHA="$OBJECT"
+          fi
+          test "$TAG_SHA" = "$GITHUB_SHA"
+          LOCAL_SHA="sha256:$(sha256sum release/$APK_NAME | cut -d ' ' -f 1)"
+          REMOTE_SHA="$(gh release view "$TAG" --json assets --jq '.assets[] | select(.name == "'"$APK_NAME"'") | .digest')"
+          test "$LOCAL_SHA" = "$REMOTE_SHA"
+          echo "Verified tag $TAG -> $TAG_SHA and asset digest $REMOTE_SHA"
