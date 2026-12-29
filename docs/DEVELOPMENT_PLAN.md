@@ -8,7 +8,7 @@ Development is phase-based. A phase is complete only when its implementation, te
 - `dev` and diagnostic investigation branches maintained independently.
 - Diagnostic branch collected lifecycle evidence; the available reports did not establish a confirmed root cause.
 
-## Current phase — derivative identity and OLED UI
+## Completed baseline — derivative identity and OLED UI
 
 ### Main branch scope
 
@@ -36,6 +36,24 @@ Development is phase-based. A phase is complete only when its implementation, te
 - UI appearance, permissions and install/upgrade behavior remain subject to physical-device verification unless such tests are explicitly recorded.
 - Exercise valid export/import round trips and malformed/unsupported JSON imports; verify existing filters remain intact after a failed import.
 - Inspect launcher icon in both standard and themed-icon modes on a Samsung device.
+
+## Current phase — One UI filter management and legacy import compatibility
+
+### Scope
+
+- Replace section outlines with rounded dark-grey filled surfaces on OLED black.
+- Remove debug demo-data seeding and clean known demo filters once on existing debug installations.
+- Support original upstream JSON exports as well as current fork exports, including legacy numeric action parameters.
+- Redesign the main header, history/menu order, filter list rows, contextual delete action and trailing enable switch.
+- Convert app/match/action/delay selection options to single-column exclusive switches.
+- Update README and project documents to match the delivered behavior.
+
+### Readiness gate
+
+- Unit/evaluator tests pass, including original-export compatibility and malformed JSON rejection.
+- Release workflow completes and publishes the APK against its exact source commit.
+- Verify fresh install contains no demo filters and an upgraded test installation removes known demo entries without clearing unrelated filters.
+- Verify current and original upstream JSON imports, failed import preservation, exclusive option switches, filter enable/disable, edit-on-tap, deletion menu, header and card styling on the A17.
 
 ## Deferred
 
