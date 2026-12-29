@@ -19,8 +19,8 @@ android {
         applicationId = "co.pistolwhip.notifilter.diag"
         minSdk = 29
         targetSdk = 36
-        versionCode = 38
-        versionName = "4.16.0"
+        versionCode = 39
+        versionName = "4.16.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
