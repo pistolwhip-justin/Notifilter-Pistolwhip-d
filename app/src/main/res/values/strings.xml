@@ -224,4 +224,5 @@
     <!-- endregion -->
     <string name="more_options">More options</string>
     <string name="notification_settings">Notification channel settings</string>
+    <string name="show_more">Show more</string>
 </resources>
