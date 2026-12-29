@@ -16,24 +16,21 @@ fun AppBar(
     canNavigateBack: Boolean,
     leadingIconOnClick: () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
+    showNavigationIcon: Boolean = true,
 ) {
     TopAppBar(
         {
             Text(
                 title,
-                style = MaterialTheme.typography.headlineMedium.copy(
-                    fontSize = when {
-                        canNavigateBack -> MaterialTheme.typography.headlineMedium.fontSize
-                        else -> MaterialTheme.typography.headlineLarge.fontSize
-                    },
-                ),
+                style = if (canNavigateBack) MaterialTheme.typography.headlineMedium
+                else MaterialTheme.typography.titleLarge,
             )
         },
         colors = TopAppBarDefaults.topAppBarColors().copy(
             containerColor = MaterialTheme.colorScheme.background,
         ),
         navigationIcon = {
-            IconButton(leadingIconOnClick) {
+            if (showNavigationIcon) IconButton(leadingIconOnClick) {
                 if (canNavigateBack) {
                     Icon(
                         painterResource(R.drawable.arrow_back),
