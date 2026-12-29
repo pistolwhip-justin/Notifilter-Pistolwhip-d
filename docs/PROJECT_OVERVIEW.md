@@ -11,7 +11,7 @@ Notifilter Pistolwhip'd is a derivative development fork of [BURG3R5/NotiFilter]
 | `dev` | Main application development and user-facing changes |
 | `diagnostic/samsung-a15-listener-persistence` | Isolated instrumentation for investigating notification-listener persistence failures |
 
-The diagnostic branch is an investigation track, not proof of a fix. Keep its additional reporting/upload behavior isolated.
+The diagnostic branch is an investigation track, not proof of a fix. Keep its additional reporting/upload behavior isolated. The main development branch uses Samsung One UI Settings as its default visual reference and avoids debug-only sample filter seeding.
 
 ## Platform
 
