@@ -31,6 +31,36 @@ interface FilterDao {
     @Query("DELETE FROM filters")
     suspend fun deleteAll()
 
+    @Query("""
+        SELECT COUNT(*) FROM filters WHERE
+            (app_packageName = 'com.google.android.deskclock' AND regexPattern = 'Upcoming alarm') OR
+            (app_packageName = 'com.google.android.gm' AND regexPattern IN ('Verify your identity', '[Nn]ewsletter')) OR
+            (app_packageName = 'com.wssyncmldm' AND regexPattern = 'software update') OR
+            (app_packageName = 'com.whatsapp' AND regexPattern IN ('Book Club', 'Photo')) OR
+            (app_packageName = 'com.tumblr' AND regexPattern = 'poll') OR
+            (app_packageName = 'org.fdroid' AND regexPattern = 'Update available') OR
+            (app_packageName = '.*' AND regexPattern = 'urgent') OR
+            (app_packageName = 'tv.twitch.android.app' AND regexPattern = 'live') OR
+            (app_packageName = 'com.github.android' AND regexPattern = 'titleMatches("approved your pull request")') OR
+            (app_packageName = 'co.adityarajput.mincal' AND regexPattern = '.+')
+    """)
+    suspend fun countDemoFilters(): Int
+
+    @Query("""
+        DELETE FROM filters WHERE
+            (app_packageName = 'com.google.android.deskclock' AND regexPattern = 'Upcoming alarm') OR
+            (app_packageName = 'com.google.android.gm' AND regexPattern IN ('Verify your identity', '[Nn]ewsletter')) OR
+            (app_packageName = 'com.wssyncmldm' AND regexPattern = 'software update') OR
+            (app_packageName = 'com.whatsapp' AND regexPattern IN ('Book Club', 'Photo')) OR
+            (app_packageName = 'com.tumblr' AND regexPattern = 'poll') OR
+            (app_packageName = 'org.fdroid' AND regexPattern = 'Update available') OR
+            (app_packageName = '.*' AND regexPattern = 'urgent') OR
+            (app_packageName = 'tv.twitch.android.app' AND regexPattern = 'live') OR
+            (app_packageName = 'com.github.android' AND regexPattern = 'titleMatches("approved your pull request")') OR
+            (app_packageName = 'co.adityarajput.mincal' AND regexPattern = '.+')
+    """)
+    suspend fun deleteDemoFilters(): Int
+
     @Transaction
     suspend fun replaceAll(filters: List<Filter>) {
         deleteAll()
