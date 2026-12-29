@@ -1,4 +1,5 @@
 name: Notifilter Pistolwhip'd 4.16.3 test release — One UI and import reliability fixes
+# Release source includes the implementation and synchronized phase documentation.
 
 on:
   workflow_dispatch:
