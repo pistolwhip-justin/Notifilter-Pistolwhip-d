@@ -3,7 +3,6 @@ package co.adityarajput.notifilter.data
 import android.content.Context
 import co.adityarajput.notifilter.data.models.*
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 
 class AppContainer(private val context: Context) {
@@ -23,6 +22,9 @@ class AppContainer(private val context: Context) {
         repository.replaceFilters(importedFilters)
     }
 
+    suspend fun removeDemoFiltersIfPresent() = repository.removeDemoFiltersIfPresent()
+
+    /*
     fun seedDemoData() {
         runBlocking {
             if (
@@ -163,4 +165,5 @@ class AppContainer(private val context: Context) {
             }
         }
     }
+    */
 }
