@@ -158,7 +158,7 @@ fun SettingsScreen(
                     Modifier
                         .fillMaxWidth()
                         .padding(dimensionResource(R.dimen.padding_small)),
-                    border = BorderStroke(3.dp, MaterialTheme.colorScheme.outline),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
                 ) {
                     val importSuccess = stringResource(R.string.import_success)
                     val importFailed = stringResource(R.string.import_failed)
@@ -257,7 +257,7 @@ fun SettingsScreen(
                     Modifier
                         .fillMaxWidth()
                         .padding(dimensionResource(R.dimen.padding_small)),
-                    border = BorderStroke(3.dp, MaterialTheme.colorScheme.outline),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
                 ) {
                     val copySuccess = stringResource(R.string.copy_success)
                     Column(
