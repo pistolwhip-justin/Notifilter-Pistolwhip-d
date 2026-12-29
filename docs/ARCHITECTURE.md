@@ -15,7 +15,9 @@ The `helper` module has its own independent application ID and is not included i
 
 ## UI
 
-The app uses Jetpack Compose and Material 3. The app theme applies a black surface palette, white default foreground text, system typography, and Android dynamic dark colors for system-accented controls where available. Section dividers use the shared outline color.
+The app uses Jetpack Compose and Material 3. The app theme uses a pure-black page background with rounded dark-grey filled section surfaces and no section outline borders. Primary text is white; supporting descriptions use subdued grey. Typography uses the Android system font and Android dynamic dark colors provide system-accented controls. Short 1dp medium-grey separators divide trailing switch controls from their descriptions where appropriate. Main filter rows use a right-aligned enabled switch, tap-to-edit behavior and a contextual overflow menu. Filter creation uses single-column mutually exclusive switch groups.
+
+Filter JSON import parses the full array before writing, normalizes the original upstream action schema (floating-point duration values and parameterized ALERT) to the current model, and performs filter replacement through a Room transaction. Invalid input does not alter existing filters.
 
 ## Diagnostic isolation
 
