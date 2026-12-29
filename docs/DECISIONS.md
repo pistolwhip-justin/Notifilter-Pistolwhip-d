@@ -38,3 +38,28 @@
 **Reason:** The previous implementation deleted existing filters before attempting to decode the selected file, so malformed or incompatible input could cause data loss and an app crash.
 
 **Status:** Implemented on `dev`; automated and device validation pending.
+
+
+## D-006 — No demo data in test installations
+
+**Decision:** Remove automatic debug demo-data seeding. For existing debug installations, perform a one-time, narrowly scoped cleanup of the known seeded filter signatures only when enough of the sample set is present to identify it as the old demo dataset. Preserve unrelated filters and notification history.
+
+**Reason:** The seeded examples were appearing as user filters on installation and confusing test results.
+
+**Status:** Implemented on `dev`; fresh-install and upgrade behavior pending device verification.
+
+## D-007 — Backward-compatible upstream filter import
+
+**Decision:** Accept both current fork exports and original upstream exports. Normalize the original action model's floating-point duration values to the current whole-number representation and map the former parameterized ALERT action to the current ALERT singleton before decoding. Validate the entire file before transactional replacement.
+
+**Reason:** Original upstream exports were incorrectly rejected because the current fork changed several action parameter types and removed ALERT's duration parameter.
+
+**Status:** Implemented on `dev`; automated and device validation pending.
+
+## D-008 — One UI filter-list interaction
+
+**Decision:** Filter rows no longer expand. Tapping a row opens its editor; a trailing switch controls enabled state. A contextual overflow menu retains deletion and replacement-channel settings. Filter/action history controls are removed from the expanded icon row.
+
+**Reason:** Match the requested One UI Settings interaction model and reduce the main list's action clutter.
+
+**Status:** Implemented on `dev`; physical-device visual verification pending.
