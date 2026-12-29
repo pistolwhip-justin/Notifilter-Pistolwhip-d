@@ -17,7 +17,8 @@ An Android application that monitors notifications and applies user-defined filt
 - ⏰ Schedules and cooldowns.
 - 🧾 Notification history.
 - 📱 Home-screen widgets.
-- 📂 JSON import/export with validation before replacement and transactional filter updates; invalid files leave existing filters intact.
+- 📂 JSON import/export with validation before replacement and transactional filter updates; imports support the original upstream floating-point action values and current fork exports.
+- 🧹 Test builds no longer seed demo filters; legacy demo entries from earlier debug installs are removed once when detected.
 - 🔐 Local-first processing; diagnostic reporting is isolated to its dedicated branch.
 
 Feature availability depends on Android version, granted permissions and the configured action.
@@ -32,9 +33,9 @@ Feature availability depends on Android version, granted permissions and the con
 | Target / compile SDK | 36 |
 | UI | Samsung One UI Settings layout, OLED-black page surfaces, grouped dark-grey settings, white text, system typography |
 | Controls | One UI-style trailing switches, separators and Android dynamic system colors |
-| Section dividers | Medium grey, 3dp |
+| Section groups | Rounded dark-grey filled surfaces with no outline borders |
 
-The application ID intentionally differs from upstream so the fork can be installed separately. The existing Kotlin namespace is retained. The default Android design reference is Samsung One UI Settings: page headers and overflow menus, grouped dark-grey surfaces, setting-title/description hierarchy, trailing system-colored switches with separators, and system typography/spacing.
+The application ID intentionally differs from upstream so the fork can be installed separately. The existing Kotlin namespace is retained. The default Android design reference is Samsung One UI Settings: page headers and overflow menus, grouped dark-grey surfaces without outline borders, setting-title/description hierarchy, trailing system-colored switches with separators, and system typography/spacing. The filter list uses a right-side enable switch; tapping a filter opens its editor rather than expanding an action row.
 
 ## 📲 Install
 
@@ -102,4 +103,4 @@ This fork follows the upstream [GNU GPL v3.0](license). The original application
 
 ---
 
-**Last updated:** 2026-12-28
+**Last updated:** 2026-12-29
