@@ -60,6 +60,13 @@ class FiltersViewModel(private val repository: Repository) : ViewModel() {
         }
     }
 
+    fun setFilterEnabled(filter: Filter, enabled: Boolean) {
+        viewModelScope.launch {
+            Logger.d("FiltersViewModel", "Setting filter ${filter.id} enabled=$enabled")
+            repository.upsert(filter.copy(enabled = enabled))
+        }
+    }
+
     fun toggleFilter() {
         viewModelScope.launch {
             Logger.d("FiltersViewModel", "Toggling enabled state of $selectedFilter")
