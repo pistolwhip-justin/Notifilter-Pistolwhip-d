@@ -18,8 +18,9 @@ class AppContainer(private val context: Context) {
         Json.encodeToString<List<Filter>>(repository.filters().first())
 
     suspend fun import(json: String) {
-        repository.deleteFilters()
-        repository.upsert(*Json.decodeFromString<Array<Filter>>(json))
+        // Decode and validate the complete export before touching the current filters.
+        val importedFilters = Json.decodeFromString<List<Filter>>(json)
+        repository.replaceFilters(importedFilters)
     }
 
     fun seedDemoData() {
