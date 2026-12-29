@@ -17,7 +17,10 @@
 - Android dynamic system colors are used for Material controls where supported.
 - Section dividers use medium grey with 3dp thickness.
 - Permission checkboxes are replaced by right-aligned Material switches; granted permissions are represented as enabled and unavailable for toggling.
-- Launcher adaptive icon provides a monochrome layer for system themed icons.
+- Launcher icon uses a black-and-white treatment and provides a monochrome layer for system themed icons.
+- App screens follow the Samsung One UI Settings visual pattern unless a screen-specific requirement overrides it: Settings-style page header and overflow menu, section headings above grouped dark-grey surfaces, setting title/description hierarchy, trailing system-colored switches separated by a short vertical divider, system typography and consistent margins/spacing.
+- The main screen header uses solid OLED black.
+- Filter JSON import validates the entire payload before replacing existing filters, performs replacement atomically, and reports invalid imports without crashing or deleting current filters.
 
 ## Diagnostic branch
 
