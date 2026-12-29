@@ -35,9 +35,10 @@ object FilterImport {
                 ?: throw SerializationException("Filter action is missing or invalid")
             val type = action["type"]?.jsonPrimitive?.content
                 ?: throw SerializationException("Filter action type is missing")
+            val actionName = type.substringAfterLast('.')
 
-            val normalizedAction = when (type) {
-                "ALERT" -> buildJsonObject { put("type", JsonPrimitive("ALERT")) }
+            val normalizedAction = when (actionName) {
+                "ALERT" -> buildJsonObject { put("type", JsonPrimitive(type)) }
                 "BATCH" -> normalizeDuration(action, "batchLength")
                 "DELAY" -> normalizeDuration(action, "delayLength", nullable = true)
                 "DEBOUNCE" -> normalizeDuration(action, "cooldownLength")
