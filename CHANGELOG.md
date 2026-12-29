@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased — derivative identity and OLED UI
+## Unreleased — One UI styling and import reliability
+
+- Changed the main app bar to solid OLED black.
+- Changed the launcher icon background from purple to black while retaining its white foreground and monochrome adaptive layer.
+- JSON imports now decode before mutation and replace filters transactionally; invalid files show an error instead of crashing or deleting the existing filters.
+- Added a clear import-failure message.
+
+## Previous phase — derivative identity and OLED UI
 
 - Main app application ID changed to `co.pistolwhip.notifilter.diag`.
 - User-facing name set to `Notifilter Pistolwhip'd`.
