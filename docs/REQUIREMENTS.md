@@ -21,6 +21,12 @@
 - App screens follow the Samsung One UI Settings visual pattern unless a screen-specific requirement overrides it: Settings-style page header and overflow menu, section headings above grouped dark-grey surfaces, setting title/description hierarchy, trailing system-colored switches separated by a short vertical divider, system typography and consistent margins/spacing.
 - The main screen header uses solid OLED black.
 - Filter JSON import validates the entire payload before replacing existing filters, performs replacement atomically, and reports invalid imports without crashing or deleting current filters.
+- Import accepts exports from the original upstream app as well as current fork exports, including legacy floating-point duration values and the former parameterized ALERT action.
+- Debug/test builds must not insert sample filters or sample notification history on a fresh installation. Existing known demo filter entries from earlier test builds are cleaned once without clearing unrelated user-created filters.
+- Filter-list cards use filled dark-grey surfaces without outline borders. Tapping a filter opens its editor; an enabled-state switch is aligned to the right of its title.
+- Filter deletion is moved to a contextual overflow menu; the expanded action row and its history-reset action are removed.
+- The main screen has no leading app-logo icon, uses a smaller app title, shows History before a three-dot Settings menu, and uses the overflow menu for navigation.
+- Filter creation choices (app, match target, action, and delay mode) use full-width single-column rows with trailing system-colored switches. Each exclusive category has one selected option at a time; selecting another option moves the active state to it.
 
 ## Diagnostic branch
 
