@@ -222,4 +222,6 @@
     <!-- region system -->
     <string name="foreground_notification_content">Notifilter Pistolwhip\'d is running</string>
     <!-- endregion -->
+    <string name="more_options">More options</string>
+    <string name="notification_settings">Notification channel settings</string>
 </resources>
