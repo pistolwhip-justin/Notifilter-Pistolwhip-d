@@ -1,15 +1,18 @@
 package co.adityarajput.notifilter.views.components
 
 import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,7 +33,10 @@ fun Tile(
     buttons: @Composable RowScope.() -> Unit = {},
     expanded: Boolean = false,
     dividerBetweenTitleAndContent: Boolean = false,
+    enabled: Boolean? = null,
+    onEnabledChange: ((Boolean) -> Unit)? = null,
 ) {
+    val filterSwitchRow = enabled != null && onEnabledChange != null
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -45,7 +51,10 @@ fun Tile(
                 onClick = onClick,
                 onLongClick = onLongClick ?: onClick,
             ),
-        border = BorderStroke(3.dp, MaterialTheme.colorScheme.outline),
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        ),
     ) {
         Column(
             Modifier
@@ -53,47 +62,91 @@ fun Tile(
                 .padding(dimensionResource(R.dimen.padding_large)),
             Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
         ) {
-            Row(
-                Modifier.fillMaxWidth(),
-                Arrangement.SpaceBetween,
-                Alignment.CenterVertically,
-            ) {
+            if (filterSwitchRow) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    Arrangement.SpaceBetween,
+                    Alignment.CenterVertically,
+                ) {
+                    Text(
+                        title,
+                        Modifier.weight(1f),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    VerticalDivider(
+                        Modifier.height(32.dp),
+                        thickness = 1.dp,
+                        color = MaterialTheme.colorScheme.outline,
+                    )
+                    Switch(
+                        checked = enabled == true,
+                        onCheckedChange = { onEnabledChange?.invoke(it) },
+                    )
+                }
                 Text(
                     leading,
                     style = MaterialTheme.typography.bodySmall.copy(
-                        MaterialTheme.colorScheme.onSurfaceVariant,
-                        11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     ),
                 )
-                if (trailing != null)
+                if (!preContent.isNullOrEmpty()) {
+                    Text(preContent, style = MaterialTheme.typography.bodySmall)
+                }
+                Text(content, style = MaterialTheme.typography.bodySmall)
+                if (!trailing.isNullOrEmpty()) {
                     Text(
                         trailing,
                         style = MaterialTheme.typography.bodySmall.copy(
-                            MaterialTheme.colorScheme.onSurfaceVariant,
-                            8.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         ),
                     )
+                }
+            } else {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    Arrangement.SpaceBetween,
+                    Alignment.CenterVertically,
+                ) {
+                    Text(
+                        leading,
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            MaterialTheme.colorScheme.onSurfaceVariant,
+                            11.sp,
+                        ),
+                    )
+                    if (trailing != null) {
+                        Text(
+                            trailing,
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                MaterialTheme.colorScheme.onSurfaceVariant,
+                                8.sp,
+                            ),
+                        )
+                    }
+                }
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                if (dividerBetweenTitleAndContent) {
+                    HorizontalDivider(
+                        thickness = 1.dp,
+                        color = MaterialTheme.colorScheme.outline,
+                    )
+                }
+                if (!preContent.isNullOrEmpty()) {
+                    Text(
+                        preContent,
+                        style = MaterialTheme.typography.bodySmall,
+                        fontSize = 11.sp,
+                    )
+                }
+                Text(content, style = MaterialTheme.typography.bodySmall)
+                if (expanded) {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        Arrangement.End,
+                        Alignment.CenterVertically,
+                    ) { buttons() }
+                }
             }
-            Text(
-                title,
-                style = MaterialTheme.typography.titleMedium,
-            )
-            if (dividerBetweenTitleAndContent) HorizontalDivider(thickness = 3.dp, color = MaterialTheme.colorScheme.outline)
-            if (!preContent.isNullOrEmpty())
-                Text(
-                    preContent,
-                    style = MaterialTheme.typography.bodySmall,
-                    fontSize = 11.sp,
-                )
-            Text(
-                content,
-                style = MaterialTheme.typography.bodySmall,
-            )
-            if (expanded) Row(
-                Modifier.fillMaxWidth(),
-                Arrangement.End,
-                Alignment.CenterVertically,
-            ) { buttons() }
         }
     }
 }
