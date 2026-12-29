@@ -63,3 +63,12 @@
 **Reason:** Match the requested One UI Settings interaction model and reduce the main list's action clutter.
 
 **Status:** Implemented on `dev`; physical-device visual verification pending.
+
+
+## D-009 — Filled One UI section surfaces
+
+**Decision:** Section groups use rounded dark-grey filled surfaces on the pure-black page, with no outline border. Where a separator is needed inside a group, use a subtle 1dp medium-grey line rather than a thick 3dp border.
+
+**Reason:** The latest Settings screenshot clarifies that the grey belongs to the section background, not its outline.
+
+**Status:** Implemented on `dev`; A17 visual verification pending.
