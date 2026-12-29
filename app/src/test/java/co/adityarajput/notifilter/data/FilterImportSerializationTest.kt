@@ -1,7 +1,6 @@
 package co.adityarajput.notifilter.data
 
 import co.adityarajput.notifilter.data.models.Action
-import co.adityarajput.notifilter.data.models.Any
 import co.adityarajput.notifilter.data.models.Filter
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.encodeToString
@@ -12,17 +11,56 @@ import kotlin.test.assertFailsWith
 
 class FilterImportSerializationTest {
     @Test
-    fun exportedFilterListCanBeImported() {
-        val exported = listOf(Filter(Any, "important", Action.DISMISS))
+    fun currentExportCanBeImported() {
+        val exported = listOf(Filter(co.adityarajput.notifilter.data.models.Any, "important", Action.DISMISS))
         val json = Json.encodeToString(exported)
 
-        assertEquals(exported, Json.decodeFromString<List<Filter>>(json))
+        assertEquals(exported, FilterImport.decode(json))
+    }
+
+    @Test
+    fun originalExportWithFloatingPointActionValuesCanBeImported() {
+        val json = """
+            [
+              {
+                "app": {"name": "Mail", "packageName": "com.example.mail"},
+                "regexPattern": "important",
+                "action": {"type": "BATCH", "batchLength": 3.0},
+                "regexTarget": "OR"
+              },
+              {
+                "app": {"name": "Mail", "packageName": "com.example.mail"},
+                "regexPattern": "alert",
+                "action": {"type": "ALERT", "alertLifespan": 2.0},
+                "regexTarget": "TITLE"
+              },
+              {
+                "app": {"name": "Mail", "packageName": "com.example.mail"},
+                "regexPattern": "delay",
+                "action": {"type": "DELAY", "delayLength": 1.5},
+                "regexTarget": "CONTENT"
+              }
+            ]
+        """.trimIndent()
+
+        val imported = FilterImport.decode(json)
+
+        assertEquals(Action.BATCH(3), imported[0].action)
+        assertEquals(Action.ALERT, imported[1].action)
+        assertEquals(Action.DELAY(2), imported[2].action)
     }
 
     @Test
     fun malformedJsonIsRejectedBeforeReplacement() {
         assertFailsWith<SerializationException> {
-            Json.decodeFromString<List<Filter>>("{")
+            FilterImport.decode("{")
+        }
+    }
+
+    @Test
+    fun nonArrayJsonIsRejected() {
+        assertFailsWith<SerializationException> {
+            FilterImport.decode("""{"filters": []}""")
         }
     }
 }
