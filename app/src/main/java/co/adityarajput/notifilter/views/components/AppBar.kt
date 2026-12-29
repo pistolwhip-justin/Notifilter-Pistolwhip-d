@@ -15,8 +15,8 @@ fun AppBar(
     title: String,
     canNavigateBack: Boolean,
     leadingIconOnClick: () -> Unit = {},
-    actions: @Composable RowScope.() -> Unit = {},
     showNavigationIcon: Boolean = true,
+    actions: @Composable RowScope.() -> Unit = {},
 ) {
     TopAppBar(
         {
