@@ -51,6 +51,8 @@ class Repository(
 
     suspend fun deleteFilters() = filterDao.deleteAll()
 
+    suspend fun replaceFilters(filters: List<Filter>) = filterDao.replaceAll(filters)
+
     suspend fun deleteNotifications() {
         Cache.intents.clear()
         notificationDao.deleteAll()
