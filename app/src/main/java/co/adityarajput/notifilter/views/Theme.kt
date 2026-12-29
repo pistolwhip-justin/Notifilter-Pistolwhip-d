@@ -19,6 +19,7 @@ enum class Brightness(val icon: Int, val description: Int) {
 private val Black = Color(0xFF000000)
 private val White = Color(0xFFFFFFFF)
 private val DividerGrey = Color(0xFF666666)
+private val SettingsSurface = Color(0xFF1B1B1D)
 
 @Composable
 fun Theme(brightness: Brightness = Brightness.DARK, content: @Composable () -> Unit) {
@@ -30,8 +31,8 @@ fun Theme(brightness: Brightness = Brightness.DARK, content: @Composable () -> U
     }
     val oledScheme = systemScheme.copy(
         background = Black,
-        surface = Black,
-        surfaceVariant = Black,
+        surface = SettingsSurface,
+        surfaceVariant = SettingsSurface,
         surfaceTint = Black,
         primaryContainer = Black,
         secondaryContainer = Black,
@@ -45,11 +46,11 @@ fun Theme(brightness: Brightness = Brightness.DARK, content: @Composable () -> U
         onTertiaryContainer = White,
         onError = White,
         onErrorContainer = White,
-        surfaceContainerLowest = Black,
-        surfaceContainerLow = Black,
-        surfaceContainer = Black,
-        surfaceContainerHigh = Black,
-        surfaceContainerHighest = Black,
+        surfaceContainerLowest = SettingsSurface,
+        surfaceContainerLow = SettingsSurface,
+        surfaceContainer = SettingsSurface,
+        surfaceContainerHigh = SettingsSurface,
+        surfaceContainerHighest = SettingsSurface,
         onBackground = White,
         onSurface = White,
         onSurfaceVariant = White,
