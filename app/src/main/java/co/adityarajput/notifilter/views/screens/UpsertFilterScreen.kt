@@ -285,6 +285,7 @@ private fun PackagePage(viewModel: UpsertFilterViewModel) {
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Normal,
             )
+            VerticalDivider(Modifier.height(32.dp), thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
             Switch(
                 checked = showAdvancedOptions,
                 onCheckedChange = { showAdvancedOptions = it },
@@ -311,6 +312,7 @@ private fun PackagePage(viewModel: UpsertFilterViewModel) {
                         fontWeight = FontWeight.Normal,
                     )
                 }
+                VerticalDivider(Modifier.height(32.dp), thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
                 Switch(
                     checked = viewModel.state.values.app == Any,
                     onCheckedChange = {
@@ -341,6 +343,7 @@ private fun PackagePage(viewModel: UpsertFilterViewModel) {
                         fontWeight = FontWeight.Normal,
                     )
                 }
+                VerticalDivider(Modifier.height(32.dp), thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
                 Switch(
                     checked = showSystemPackages,
                     onCheckedChange = { showSystemPackages = it },
@@ -917,6 +920,7 @@ private fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Normal,
         )
+        VerticalDivider(Modifier.height(32.dp), thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
         Switch(
             checked = viewModel.state.values.historyEnabled,
             onCheckedChange = {
@@ -940,6 +944,7 @@ private fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Normal,
         )
+        VerticalDivider(Modifier.height(32.dp), thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
         Switch(
             checked = viewModel.state.values.widgetEnabled,
             onCheckedChange = {
@@ -1117,6 +1122,7 @@ private fun SchedulePage(viewModel: UpsertFilterViewModel) {
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Normal,
         )
+        VerticalDivider(Modifier.height(32.dp), thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
         Switch(
             checked = showCooldownInput,
             onCheckedChange = {
