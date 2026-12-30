@@ -80,6 +80,13 @@ class FiltersViewModel(private val repository: Repository) : ViewModel() {
             repository.delete(selectedFilter!!)
         }
     }
+
+    fun deleteFilters(filters: List<Filter>) {
+        viewModelScope.launch {
+            Logger.d("FiltersViewModel", "Deleting ${filters.size} selected filters")
+            filters.forEach { repository.delete(it) }
+        }
+    }
 }
 
 enum class FilterDialogState { TOGGLE_HISTORY, TOGGLE_FILTER, DELETE }
