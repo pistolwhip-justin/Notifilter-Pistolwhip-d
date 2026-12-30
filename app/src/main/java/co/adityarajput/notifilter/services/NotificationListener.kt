@@ -199,6 +199,7 @@ class NotificationListener : NotificationListenerService() {
         Logger.i("NotificationListener", "Matched $filter")
 
         val waitMs = filter.actionDelayMs ?: 0L
+        val actionDescription = filter.action::class.simpleName ?: "Action"
         if (waitMs > 0L) {
             pendingActions.remove(sbn.key)?.let { previous ->
                 previous.job.cancel()
@@ -210,13 +211,13 @@ class NotificationListener : NotificationListenerService() {
                 if (pending.notification.timestamp != notification.timestamp) return@launch
                 if (activeNotifications.none { it.key == sbn.key }) {
                     if (pendingActions.remove(sbn.key, pending)) {
-                        recordCanceledAction(notification, filter.action.verb())
+                        recordCanceledAction(notification, actionDescription)
                     }
                 } else if (pendingActions.remove(sbn.key, pending)) {
                     applyMatchedFilter(sbn, filter, notification, intents)
                 }
             }
-            pendingActions[sbn.key] = PendingAction(notification, filter.action.verb(), job)
+            pendingActions[sbn.key] = PendingAction(notification, actionDescription, job)
             Logger.i("NotificationListener", "Scheduled action for ${waitMs}ms")
             return
         }
