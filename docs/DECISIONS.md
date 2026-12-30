@@ -29,7 +29,7 @@
 
 **Reason:** Establish consistent native-feeling Android styling across projects using the user's supplied screenshots.
 
-**Status:** Active; global protocol Section 7.6, version 1.2.3.
+**Status:** Active; global protocol Section 7.6.
 
 ## D-005 — Keep diagnostic application code isolated
 
