@@ -28,9 +28,10 @@ class FiltersViewModel(private val repository: Repository) : ViewModel() {
     fun normalizePriorities() {
         viewModelScope.launch {
             Logger.d("FiltersViewModel", "Normalizing filter priorities")
-            state.value.filters!!.forEachIndexed { index, filter ->
-                repository.upsert(filter.copy(priority = index))
+            val normalized = state.value.filters!!.mapIndexed { index, filter ->
+                filter.copy(priority = index)
             }
+            if (normalized.isNotEmpty()) repository.upsert(*normalized.toTypedArray())
         }
     }
 
