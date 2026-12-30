@@ -83,19 +83,15 @@ fun FiltersScreen(
                 stringResource(R.string.app_name),
                 false,
                 actions = {
-                    if (isEditMode) {
-                        IconButton(
-                            onClick = { showDeleteConfirmation = true },
-                            enabled = selectedFilterIds.isNotEmpty(),
-                        ) {
+                    if (isEditMode && selectedFilterIds.isNotEmpty()) {
+                        IconButton(onClick = { showDeleteConfirmation = true }) {
                             Icon(
                                 painterResource(R.drawable.delete),
                                 stringResource(R.string.delete),
-                                tint = if (selectedFilterIds.isNotEmpty()) MaterialTheme.colorScheme.onSurface
-                                else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                                tint = MaterialTheme.colorScheme.onSurface,
                             )
                         }
-                    } else {
+                    } else if (!isEditMode) {
                         IconButton(goToNotificationsScreen) {
                             Icon(
                                 painterResource(R.drawable.history),
