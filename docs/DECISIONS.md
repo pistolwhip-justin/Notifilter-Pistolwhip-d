@@ -80,4 +80,4 @@
 
 **Reason:** Actions that operate on a notification must not run after the notification they target has expired or otherwise disappeared. The history entry preserves visibility of the cancellation without counting it as a successfully applied filter hit.
 
-**Status:** Implemented on `dev`; automated and physical-device validation pending.
+**Status:** Implemented on `dev`; automated tests and release build passed. Physical-device validation pending.
