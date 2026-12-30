@@ -115,6 +115,11 @@
     <string name="pattern_doesnt_match_content">"Regex pattern doesn't match selected notification's content"</string>
     <string name="expression_doesnt_match_notification">"Expression doesn't match selected notification's data"</string>
     <string name="action_page_title">Choose the action to take</string>
+    <string name="wait_before_action">Wait before action</string>
+    <string name="wait_before_action_description">Delay the selected action after a matching notification arrives</string>
+    <string name="wait_duration">Wait duration</string>
+    <string name="wait_duration_required">Choose a duration greater than 00:00:00 or turn off Wait before action.</string>
+    <string name="action_canceled_expired">Action canceled because the notification expired before the wait period ended.</string>
     <string name="dismiss_long">Dismiss the notification</string>
     <string name="tap_notification_long">Tap the notification</string>
     <string name="accessibility_service_description">Notifilter Pistolwhip\'d requires an Accessibility Service to tap notifications.</string>
