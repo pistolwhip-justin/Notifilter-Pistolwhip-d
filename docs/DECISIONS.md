@@ -58,7 +58,7 @@
 
 ## D-008 — One UI filter-list interaction
 
-**Decision:** Filter rows no longer expand. Tapping a row opens its editor; a trailing switch controls enabled state. A contextual overflow menu retains deletion and replacement-channel settings. Filter/action history controls are removed from the expanded icon row.
+**Decision:** Filter rows no longer expand. Tapping a row opens its editor; a trailing switch controls enabled state. Individual filter overflow menus are removed. Bulk deletion is handled through the main overflow menu's Edit mode; replacement-channel settings remain accessible from the editor/settings flow. Filter/action history controls are removed from the expanded icon row.
 
 **Reason:** Match the requested One UI Settings interaction model and reduce the main list's action clutter.
 
