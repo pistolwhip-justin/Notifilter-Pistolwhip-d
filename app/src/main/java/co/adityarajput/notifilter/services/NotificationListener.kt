@@ -198,6 +198,59 @@ class NotificationListener : NotificationListenerService() {
 
         Logger.i("NotificationListener", "Matched $filter")
 
+        val waitMs = filter.actionDelayMs ?: 0L
+        if (waitMs > 0L) {
+            val job = serviceScope.launch {
+                delay(waitMs.milliseconds)
+                if (activeNotifications.none { it.key == sbn.key }) {
+                    recordCanceledAction(filter, notification)
+                } else {
+                    applyMatchedFilter(sbn, filter, notification, intents)
+                }
+                pendingActions.remove(sbn.key)
+            }
+            pendingActions[sbn.key] = PendingAction(filter, notification, intents, job)
+            Logger.i("NotificationListener", "Scheduled action for ${waitMs}ms")
+            return
+        }
+
+        applyMatchedFilter(sbn, filter, notification, intents)
+    }
+
+    private data class PendingAction(
+        val filter: Filter,
+        val notification: Notification,
+        val intents: Intents,
+        val job: Job,
+    )
+
+    private val pendingActions = java.util.concurrent.ConcurrentHashMap<String, PendingAction>()
+
+    private fun recordCanceledAction(filter: Filter, notification: Notification) {
+        serviceScope.launch {
+            val canceled = notification.copy(
+                content = listOf(notification.content, getString(R.string.action_canceled_expired))
+                    .filter { it.isNotBlank() }
+                    .joinToString("\\n"),
+                timestamp = System.currentTimeMillis(),
+                showInHistory = true,
+                showInWidget = false,
+                filterId = if (filters.any { it.id == filter.id }) filter.id else null,
+                id = 0,
+            )
+            repository.upsert(canceled)
+            this@NotificationListener.notifications = repository.notifications().first()
+            Logger.i("NotificationListener", "Delayed action canceled: original notification expired")
+        }
+    }
+
+    private fun applyMatchedFilter(
+        sbn: StatusBarNotification,
+        filter: Filter,
+        notification: Notification,
+        intents: Intents,
+    ) {
+        val notifications = this.notifications.toList()
         when (filter.action) {
             is Action.DISMISS -> dismissNotification(sbn.key, sbn.isClearable)
 
@@ -385,7 +438,6 @@ class NotificationListener : NotificationListenerService() {
             this@NotificationListener.notifications = repository.notifications().first()
             Logger.d("NotificationListener", "Notifications updated: $notifications")
         }
-    }
 
     fun dismissNotification(key: String, isClearable: Boolean) {
         if (isClearable) {
@@ -446,6 +498,13 @@ class NotificationListener : NotificationListenerService() {
                 }
             }
         }
+    }
+
+    override fun onNotificationRemoved(sbn: StatusBarNotification) {
+        super.onNotificationRemoved(sbn)
+        val pending = pendingActions.remove(sbn.key) ?: return
+        pending.job.cancel()
+        recordCanceledAction(pending.filter, pending.notification)
     }
 
     override fun onListenerDisconnected() {
