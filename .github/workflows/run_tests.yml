@@ -21,3 +21,11 @@ jobs:
 
       - name: Run tests
         run: ./gradlew app:testReleaseUnitTest evaluator:test
+
+      - name: Upload generated Room schema
+        uses: actions/upload-artifact@v4
+        with:
+          name: notifilter-room-schema-14
+          path: app/schemas/co.adityarajput.notifilter.data.NotiFilterDatabase/14.json
+          if-no-files-found: error
+          retention-days: 14
