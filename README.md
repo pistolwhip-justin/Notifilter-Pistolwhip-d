@@ -6,7 +6,7 @@
 
 NotiFilter DiagnosticWTF is a focused Android test build for one very specific headache: notification filtering eventually stops working even though the filters remain saved. On the affected Samsung Galaxy A15 5G, the app then displays **“Waiting for OS to initialize notification listener service.”** Force-stopping and reopening the app restores operation.
 
-The point of this build is to collect enough lifecycle and processing evidence to identify what is actually failing. **It gathers evidence; it does not claim to fix the underlying issue or automatically recover the service.**
+The point of this build is to collect enough lifecycle and processing evidence to identify what is actually failing. The shared Android design baseline for future UI work is Samsung One UI Settings unless the user specifies another style; this documentation-only update does not change this diagnostic build's interface. **It gathers evidence; it does not claim to fix the underlying issue or automatically recover the service.**
 
 ## 🎯 Investigation at a Glance
 
@@ -93,6 +93,10 @@ This repository is a fork of [BURG3R5/NotiFilter](https://github.com/BURG3R5/Not
 
 ---
 
+## 🖤 Shared Android styling standard
+
+Unless explicitly overridden, Android app screens should follow Samsung One UI Settings: OLED-black page backgrounds, rounded dark-grey filled sections without outline borders, system typography and colors, setting-title/description hierarchy, and right-aligned switches separated by subtle dividers. This is a shared development requirement; the diagnostic source and APK were not changed by this documentation refresh.
+
 ## 📚 Shared project documentation
 
 - [Project overview](docs/PROJECT_OVERVIEW.md)
@@ -104,4 +108,4 @@ This repository is a fork of [BURG3R5/NotiFilter](https://github.com/BURG3R5/Not
 - [Build and release](docs/RELEASE.md)
 - [Agent instructions](AGENTS.md)
 
-**Last updated:** 2026-12-28
+**Last updated:** 2026-12-30
