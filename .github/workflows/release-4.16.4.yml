@@ -1,4 +1,5 @@
 name: Notifilter Pistolwhip'd 4.16.4 test release — filter edit and wait-before-action
+# Final phase source and documentation are synchronized before this release build.
 
 on:
   workflow_dispatch:
@@ -84,7 +85,7 @@ jobs:
           - Renamed the main overflow action to Edit. Edit mode supports circular multi-selection, selected-count confirmation, and bulk deletion.
           - Added a three-line press-and-hold reorder handle with priority movement controls.
           - Added an optional Wait before action switch and an HH:MM:SS duration control with a Samsung Clock-inspired wheel picker.
-          - Pending actions are canceled if their source notification disappears before the wait expires. The cancellation is logged in History and does not increment the filter hit count.
+          - Pending actions are canceled if their source notification disappears before the wait expires. The cancellation is logged in History and does not increment the filter hit count or affect filter cooldown accounting.
           - Added serialization tests for new wait-duration exports and legacy exports without the field.
           - Room database migrates from schema 13 to 14, adding the optional wait duration while retaining existing filter data.
 
