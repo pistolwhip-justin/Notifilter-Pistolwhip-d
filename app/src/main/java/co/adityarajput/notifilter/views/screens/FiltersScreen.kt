@@ -136,6 +136,7 @@ fun FiltersScreen(
                                 },
                                 onClick = {
                                     mainMenuExpanded = false
+                                    if (!isEditMode) viewModel.normalizePriorities()
                                     isEditMode = !isEditMode
                                     isReordering = false
                                     selectedFilterIds = emptySet()
