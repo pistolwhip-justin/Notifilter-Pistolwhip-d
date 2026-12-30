@@ -203,11 +203,12 @@ class NotificationListener : NotificationListenerService() {
             val job = serviceScope.launch {
                 delay(waitMs.milliseconds)
                 if (activeNotifications.none { it.key == sbn.key }) {
-                    recordCanceledAction(filter, notification)
-                } else {
+                    if (pendingActions.remove(sbn.key) != null) {
+                        recordCanceledAction(filter, notification)
+                    }
+                } else if (pendingActions.remove(sbn.key) != null) {
                     applyMatchedFilter(sbn, filter, notification, intents)
                 }
-                pendingActions.remove(sbn.key)
             }
             pendingActions[sbn.key] = PendingAction(filter, notification, intents, job)
             Logger.i("NotificationListener", "Scheduled action for ${waitMs}ms")
