@@ -4,6 +4,7 @@ import android.app.TimePickerDialog
 import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
+import android.widget.NumberPicker
 import androidx.compose.animation.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -20,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -521,6 +523,58 @@ private fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
         style = MaterialTheme.typography.titleMedium,
         fontWeight = FontWeight.Normal,
     )
+    var showWaitPicker by remember { mutableStateOf(false) }
+    val waitEnabled = viewModel.state.values.actionDelayMs != null
+    SwitchOptionRow(
+        stringResource(R.string.wait_before_action),
+        waitEnabled,
+    ) { checked ->
+        viewModel.updateForm(
+            viewModel.state.page,
+            viewModel.state.values.copy(actionDelayMs = if (checked) 0L else null),
+        )
+    }
+    AnimatedVisibility(waitEnabled) {
+        Column(verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))) {
+            Text(
+                stringResource(R.string.wait_before_action_description),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            TextButton(
+                onClick = { showWaitPicker = true },
+                enabled = waitEnabled,
+            ) {
+                val duration = viewModel.state.values.actionDelayMs ?: 0L
+                Text(
+                    String.format(
+                        java.util.Locale.ROOT,
+                        "%02d:%02d:%02d",
+                        duration / 3_600_000L,
+                        (duration / 60_000L) % 60L,
+                        (duration / 1_000L) % 60L,
+                    ),
+                    style = MaterialTheme.typography.titleLarge,
+                )
+            }
+            if (viewModel.state.error == FormError.INVALID_ACTION_DELAY) {
+                ErrorText(R.string.wait_duration_required)
+            }
+        }
+    }
+    if (showWaitPicker) {
+        SamsungClockDurationPicker(
+            initialMillis = viewModel.state.values.actionDelayMs ?: 0L,
+            onDismiss = { showWaitPicker = false },
+            onConfirm = { duration ->
+                viewModel.updateForm(
+                    viewModel.state.page,
+                    viewModel.state.values.copy(actionDelayMs = duration),
+                )
+                showWaitPicker = false
+            },
+        )
+    }
     Action.entries.forEach {
         SwitchOptionRow(
             it.description(),
@@ -1151,4 +1205,70 @@ private fun SchedulePage(viewModel: UpsertFilterViewModel) {
         )
     }
     if (viewModel.state.error == FormError.INVALID_COOLDOWN) ErrorText(R.string.invalid_cooldown)
+}
+
+
+@Composable
+private fun SamsungClockDurationPicker(
+    initialMillis: Long,
+    onDismiss: () -> Unit,
+    onConfirm: (Long) -> Unit,
+) {
+    var hours by remember { mutableIntStateOf((initialMillis / 3_600_000L).toInt().coerceIn(0, 99)) }
+    var minutes by remember { mutableIntStateOf(((initialMillis / 60_000L) % 60L).toInt()) }
+    var seconds by remember { mutableIntStateOf(((initialMillis / 1_000L) % 60L).toInt()) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.wait_duration)) },
+        text = {
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                DurationWheel("Hours", hours, 99, { hours = it })
+                Text(":", style = MaterialTheme.typography.headlineMedium)
+                DurationWheel("Minutes", minutes, 59, { minutes = it })
+                Text(":", style = MaterialTheme.typography.headlineMedium)
+                DurationWheel("Seconds", seconds, 59, { seconds = it })
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                onConfirm((hours * 3_600_000L) + (minutes * 60_000L) + (seconds * 1_000L))
+            }) { Text(stringResource(R.string.save)) }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+        },
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+    )
+}
+
+@Composable
+private fun DurationWheel(
+    label: String,
+    value: Int,
+    maximum: Int,
+    onValueChange: (Int) -> Unit,
+) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(label, style = MaterialTheme.typography.labelMedium)
+        AndroidView(
+            modifier = Modifier.width(76.dp).height(164.dp),
+            factory = { context ->
+                NumberPicker(context).apply {
+                    minValue = 0
+                    maxValue = maximum
+                    wrapSelectorWheel = true
+                    setFormatter { number -> String.format(java.util.Locale.ROOT, "%02d", number) }
+                    descendantFocusability = NumberPicker.FOCUS_BLOCK_DESCENDANTS
+                    setOnValueChangedListener { _, _, newValue -> onValueChange(newValue) }
+                    this.value = value
+                }
+            },
+            update = { picker -> if (picker.value != value) picker.value = value },
+        )
+    }
 }
