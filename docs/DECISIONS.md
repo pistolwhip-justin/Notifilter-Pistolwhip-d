@@ -21,3 +21,20 @@
 **Decision:** Use pure black surfaces, white default text, system typography, dynamic Android system colors for controls where supported, medium-grey 3dp section dividers, and right-aligned switches in place of permission checkboxes.
 
 **Status:** Current phase; device visual verification required.
+
+
+## D-004 — Shared Samsung One UI styling standard
+
+**Decision:** Unless the user specifies otherwise, Android applications developed or forked and modified use Samsung One UI Settings as the default visual reference.
+
+**Reason:** Establish consistent native-feeling Android styling across projects using the user's supplied screenshots.
+
+**Status:** Active; global protocol Section 7.6, version 1.2.3.
+
+## D-005 — Keep diagnostic application code isolated
+
+**Decision:** The current diagnostic documentation refresh does not change diagnostic source, package identity, instrumentation or APK. Dev-branch application changes must not be represented as present in the diagnostic build.
+
+**Reason:** Preserve separation between evidence-gathering and normal application development.
+
+**Status:** Active.
