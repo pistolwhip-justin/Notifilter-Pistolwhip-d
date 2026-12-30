@@ -14,8 +14,9 @@ An Android application that monitors notifications and applies user-defined filt
 
 - 🎯 Notification filters using regular expressions and app targeting.
 - 🛠️ Actions including dismiss, tap, delay, batch, mute, alert, replace, read aloud and DND control.
-- ⏰ Schedules and cooldowns.
-- 🧾 Notification history.
+- ⏰ Schedules, cooldowns and an optional per-filter wait-before-action timer (hours, minutes and seconds). If the original notification disappears before the timer expires, the action is canceled and recorded in history without increasing the filter hit count.
+- 🧾 Notification history, including canceled delayed actions.
+- 🗂️ Multi-select filter editing and deletion, plus press-and-hold reorder mode.
 - 📱 Home-screen widgets.
 - 📂 JSON import/export with validation before replacement and transactional filter updates; imports support the original upstream floating-point action values and current fork exports.
 - 🧹 Test builds no longer seed demo filters; legacy demo entries from earlier debug installs are removed once when detected.
@@ -35,7 +36,7 @@ Feature availability depends on Android version, granted permissions and the con
 | Controls | One UI-style trailing switches, separators and Android dynamic system colors |
 | Section groups | Rounded dark-grey filled surfaces with no outline borders |
 
-The application ID intentionally differs from upstream so the fork can be installed separately. The existing Kotlin namespace is retained. The default Android design reference is Samsung One UI Settings: page headers and overflow menus, grouped dark-grey surfaces without outline borders, setting-title/description hierarchy, trailing system-colored switches with separators, and system typography/spacing. The filter list uses a right-side enable switch; tapping a filter opens its editor rather than expanding an action row.
+The application ID intentionally differs from upstream so the fork can be installed separately. The existing Kotlin namespace is retained. The default Android design reference is Samsung One UI Settings: page headers and overflow menus, grouped dark-grey surfaces without outline borders, setting-title/description hierarchy, trailing system-colored switches with separators, and system typography/spacing. The filter list shows app, match content, action and hit count in that order, with a right-side enable switch; tapping a filter opens its editor. The overflow menu's Edit mode supports multi-select deletion and press-and-hold reorder controls.
 
 ## 📲 Install
 
@@ -103,4 +104,4 @@ This fork follows the upstream [GNU GPL v3.0](license). The original application
 
 ---
 
-**Last updated:** 2026-12-29
+**Last updated:** 2026-12-30
