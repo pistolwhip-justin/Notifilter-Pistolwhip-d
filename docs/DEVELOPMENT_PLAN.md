@@ -60,3 +60,31 @@ Development is phase-based. A phase is complete only when its implementation, te
 - Root-cause correction for listener persistence.
 - Any listener auto-restart or recovery behavior.
 - Merging diagnostic instrumentation into the main app.
+
+
+## Current phase — filter editing, priority management and wait-before-action
+
+**Status:** Implementation and CI validation in progress.
+
+### Scope
+
+- Present saved filter information in the order app name, matched title/content expression, action and hit count.
+- Move the enable switch and separator toward the right edge while preserving One UI spacing.
+- Remove individual filter overflow menus and rename the main overflow action to Edit.
+- Add circular multi-select controls, a bulk-delete icon in the former History position, and an OK/Cancel confirmation showing the selected filter count.
+- Replace the enabled switch with a three-line press-and-hold reorder handle in Edit mode; allow priority changes.
+- Add the optional Wait before action switch at the top of the Action step, with an HH:MM:SS duration control defaulting to 00:00:00 and a Samsung Clock-inspired wheel modal.
+- Require a positive duration while the wait option is enabled.
+- Cancel a pending action if its source notification disappears before the wait ends; record the cancellation in History without incrementing hits.
+- Update documentation on both development branches and the global Android styling protocol.
+
+### Readiness gate
+
+- Room migration from schema 13 to 14 succeeds and existing filter data remains intact.
+- Existing JSON exports without actionDelayMs still import; new exports preserve configured durations.
+- Automated app and evaluator tests pass.
+- Waited actions execute only after the configured duration while the source notification remains active.
+- Notification removal cancels the pending action, writes one History entry, and leaves hit counts unchanged.
+- Multi-select deletion, confirmation/cancel, priority reorder and filter-list ordering pass on-device checks.
+- Versioned release workflow builds from the exact committed source and publishes a checksum-verified APK.
+- Physical A17 validation remains explicitly pending until tested by the user.
