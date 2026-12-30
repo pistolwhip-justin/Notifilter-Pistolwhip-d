@@ -439,6 +439,7 @@ class NotificationListener : NotificationListenerService() {
             this@NotificationListener.notifications = repository.notifications().first()
             Logger.d("NotificationListener", "Notifications updated: $notifications")
         }
+    }
 
     fun dismissNotification(key: String, isClearable: Boolean) {
         if (isClearable) {
