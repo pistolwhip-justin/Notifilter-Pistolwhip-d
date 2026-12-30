@@ -143,13 +143,15 @@ class UpsertFilterViewModel(
                 if (values.action is Action.DEBOUNCE && values.app == Any) {
                     return FormError.CANT_DEBOUNCE_ANY
                 }
+                if (values.actionDelayMs != null && values.actionDelayMs <= 0L) {
+                    return FormError.INVALID_ACTION_DELAY
+                }
             }
 
             FormPage.SCHEDULE -> {
                 if (!values.schedule.isRangeValid()) return FormError.INVALID_TIME_RANGE
                 if (values.schedule.days.isEmpty()) return FormError.BLANK_FIELDS
                 if (values.cooldown != null && values.cooldown !in 1..<86_400_000L) return FormError.INVALID_COOLDOWN
-                if (values.actionDelayMs != null && values.actionDelayMs <= 0L) return FormError.INVALID_ACTION_DELAY
             }
         }
         return null
