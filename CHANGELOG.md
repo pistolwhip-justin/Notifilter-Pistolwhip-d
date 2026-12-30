@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased — One UI filter management and import compatibility
+## Unreleased — Filter editing and wait-before-action
+
+- Reordered saved filter information to app name, match expression, action and hit count.
+- Moved the enable switch and divider closer to the right edge; removed individual filter overflow menus.
+- Renamed the main overflow action to Edit and added multi-select deletion with a selected-count confirmation.
+- Added a three-line press-and-hold reorder handle with priority movement controls.
+- Added an optional HH:MM:SS Wait before action setting with a Samsung Clock-inspired wheel picker.
+- Pending actions are canceled when the source notification disappears before the wait expires; cancellation is logged in History without incrementing hit counts.
+
+## Previous unreleased — One UI filter management and import compatibility
 
 - Replaced outlined section cards with dark-grey filled One UI surfaces on OLED black.
 - Reduced the main app title, removed the logo beside it, and moved Settings into a three-dot overflow menu after the History action.
