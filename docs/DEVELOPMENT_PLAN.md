@@ -10,7 +10,7 @@ Development is phase-based. A phase is complete only when its implementation, te
 
 ## Current phase — derivative identity and OLED UI (dev branch only)
 
-This diagnostic branch receives the shared documentation refresh only in this phase. Its application source, package identity and diagnostic instrumentation are unchanged. Do not infer that the dev-branch UI/package changes are present in a diagnostic APK.
+This diagnostic branch receives shared documentation maintenance only in this phase. Its application source, package identity and diagnostic instrumentation are unchanged. The global Samsung One UI Settings styling standard is recorded for future Android UI work, but no visual changes are implied here. Do not infer that the dev-branch UI/package changes are present in a diagnostic APK.
 
 ### Main branch scope
 
