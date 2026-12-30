@@ -11,8 +11,8 @@ Use the committed Gradle wrapper and GitHub Actions. The main branch test APK is
 
 ## Current candidate
 
-- Next development test release: `4.16.3` (`versionCode` 41).
-- Candidate includes original upstream JSON import compatibility, demo-data cleanup, One UI section surfaces, revised main header and filter-list/creation interactions.
+- Next development test release: `4.16.4` (`versionCode` 42).
+- Candidate adds multi-select Edit mode, confirmed bulk deletion, held reorder controls, requested filter summary order and optional HH:MM:SS wait-before-action scheduling with cancellation/history semantics. It retains original upstream JSON import compatibility, demo-data cleanup and One UI styling.
 - Do not mark this candidate released until CI tests, APK assembly, tag-to-source verification and asset checksum verification all pass.
 
 ## Release requirements
