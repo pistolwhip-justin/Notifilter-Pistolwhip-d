@@ -19,6 +19,10 @@
 - Permission checkboxes are replaced by right-aligned Material switches; granted permissions are represented as enabled and unavailable for toggling.
 - Launcher adaptive icon provides a monochrome layer for system themed icons.
 
+## Shared Android UI requirement
+
+Unless explicitly overridden, all Android applications developed or forked and modified follow Samsung One UI Settings as the default visual reference. This is a future-facing standard for the diagnostic branch; do not claim that the existing diagnostic APK already implements it.
+
 ## Diagnostic branch
 
 The diagnostic branch remains an evidence-gathering build for notification-listener persistence. It must not be described as a fix until a reproducible cause and corrective behavior are demonstrated. Its report schema, upload flow, privacy limits, package identity, and signing/install requirements must be documented separately.
