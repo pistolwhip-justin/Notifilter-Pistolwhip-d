@@ -8,6 +8,7 @@ import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertNull
 
 class FilterImportSerializationTest {
     @Test
@@ -16,6 +17,33 @@ class FilterImportSerializationTest {
         val json = Json.encodeToString(exported)
 
         assertEquals(exported, FilterImport.decode(json))
+    }
+
+    @Test
+    fun waitBeforeActionDurationRoundTripsInCurrentExport() {
+        val filter = Filter(
+            co.adityarajput.notifilter.data.models.Any,
+            "important",
+            Action.DISMISS,
+            actionDelayMs = 90_061L,
+        )
+        val decoded = FilterImport.decode(Json.encodeToString(listOf(filter)))
+
+        assertEquals(90_061L, decoded.single().actionDelayMs)
+    }
+
+    @Test
+    fun legacyExportWithoutWaitDurationDefaultsToDisabled() {
+        val json = """
+            [{
+              "app": {"name": "Mail", "packageName": "com.example.mail"},
+              "regexPattern": "important",
+              "action": "DISMISS",
+              "regexTarget": "OR"
+            }]
+        """.trimIndent()
+
+        assertNull(FilterImport.decode(json).single().actionDelayMs)
     }
 
     @Test
