@@ -1,5 +1,5 @@
 name: Notifilter Pistolwhip'd 4.16.4 test release — filter edit and wait-before-action
-# Final phase source, Room schema, cancellation history and documentation are synchronized before this release build.
+# Final phase source, Room schema, cancellation history, resource validation and documentation are synchronized before this release build.
 
 on:
   workflow_dispatch:
