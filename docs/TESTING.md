@@ -5,11 +5,18 @@
 Run the repository Gradle wrapper from the project root:
 
 ```bash
-./gradlew --no-daemon testDebugUnitTest evaluator:test
+./gradlew --no-daemon testDebugUnitTest testReleaseUnitTest evaluator:test
 ./gradlew --no-daemon assembleDebug
 ```
 
 The exact available Gradle tasks should be confirmed against the current wrapper and modules before relying on this command.
+
+## Latest verified test release — 4.16.4
+
+- [GitHub Release page](https://github.com/pistolwhip-justin/Notifilter-Pistolwhip-d/releases/tag/v4.16.4)
+- [Direct APK asset](https://github.com/pistolwhip-justin/Notifilter-Pistolwhip-d/releases/download/v4.16.4/Notifilter_Pistolwhipd_v4.16.4.apk)
+- Source commit `5792aca6641980adf2f723345562be04e14bdd86` and APK SHA-256 `40de95438dde734d2c0e335870ee151373d12d3ab61d834263fdb1abfa534107`.
+- Automated app debug/release unit tests and evaluator tests passed. Build, package ID/label, tag and asset digest checks passed in [GitHub Actions](https://github.com/pistolwhip-justin/Notifilter-Pistolwhip-d/actions/runs/52663010169).
 
 ## Artifact checks
 
