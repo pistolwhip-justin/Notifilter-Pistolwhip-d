@@ -43,6 +43,9 @@ data class Filter(
 
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
+
+    @ColumnInfo(defaultValue = "NULL")
+    val actionDelayMs: Long? = null,
 ) {
     init {
         if (regexTarget == RegexTarget.AND) {
