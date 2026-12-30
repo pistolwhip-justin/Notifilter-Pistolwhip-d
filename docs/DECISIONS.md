@@ -72,3 +72,12 @@
 **Reason:** The latest Settings screenshot clarifies that the grey belongs to the section background, not its outline.
 
 **Status:** Implemented on `dev`; A17 visual verification pending.
+
+
+## D-010 — Wait-before-action cancellation semantics
+
+**Decision:** A filter may optionally wait for a configured HH:MM:SS duration after a matching notification arrives and before applying its selected action. If the source notification disappears before the wait expires, cancel the pending action, add a cancellation entry to in-app History, and do not increment the filter's hit count.
+
+**Reason:** Actions that operate on a notification must not run after the notification they target has expired or otherwise disappeared. The history entry preserves visibility of the cancellation without counting it as a successfully applied filter hit.
+
+**Status:** Implemented on `dev`; automated and physical-device validation pending.
