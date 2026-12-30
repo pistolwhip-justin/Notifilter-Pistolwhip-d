@@ -23,3 +23,5 @@ The diagnostic branch is an investigation track, not proof of a fix. Keep its ad
 ## Current identity
 
 The `dev` application ID is `co.pistolwhip.notifilter.diag`. The user-facing application name is **Notifilter Pistolwhip'd**. The diagnostic branch retains its separately documented package/build identity until a specific diagnostic-branch change is authorized.
+
+The current filter-management phase adds multi-select Edit mode, confirmed bulk deletion, press-and-hold reorder controls, and an optional per-filter HH:MM:SS wait before action. A pending action is canceled if the original notification disappears during the wait; the cancellation is recorded in History without increasing hits.
