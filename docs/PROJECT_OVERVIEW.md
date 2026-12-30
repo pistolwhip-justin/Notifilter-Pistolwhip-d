@@ -11,7 +11,7 @@ Notifilter Pistolwhip'd is a derivative development fork of [BURG3R5/NotiFilter]
 | `dev` | Main application development and user-facing changes |
 | `diagnostic/samsung-a15-listener-persistence` | Isolated instrumentation for investigating notification-listener persistence failures |
 
-The diagnostic branch is an investigation track, not proof of a fix. Keep its additional reporting/upload behavior isolated.
+The diagnostic branch is an investigation track, not proof of a fix. Keep its additional reporting/upload behavior isolated. The global default styling standard for Android applications is Samsung One UI Settings; this documentation update does not imply that the existing diagnostic UI has been restyled.
 
 ## Platform
 
