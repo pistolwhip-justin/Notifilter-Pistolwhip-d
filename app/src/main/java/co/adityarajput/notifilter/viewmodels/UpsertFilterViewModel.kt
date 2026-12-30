@@ -47,12 +47,13 @@ class UpsertFilterViewModel(
         val widgetEnabled: Boolean = false,
         val priority: Int = 0,
         val cooldown: Long? = null,
+        val actionDelayMs: Long? = null,
     ) {
         constructor(filter: Filter) : this(
             filter.id, null, filter.app, filter.regexTarget,
             filter.regexPattern, filter.secondaryRegexPattern ?: "",
             filter.action, filter.schedule, filter.historyEnabled, filter.widgetEnabled,
-            filter.priority, filter.cooldown,
+            filter.priority, filter.cooldown, filter.actionDelayMs,
         )
 
         fun toFilter() = Filter(
@@ -61,6 +62,7 @@ class UpsertFilterViewModel(
             schedule, true, historyEnabled, widgetEnabled,
             if (filterId == 0) Int.MAX_VALUE else priority, if (cooldown == 0L) null else cooldown,
             id = filterId,
+            actionDelayMs = actionDelayMs,
         )
     }
 
@@ -147,6 +149,7 @@ class UpsertFilterViewModel(
                 if (!values.schedule.isRangeValid()) return FormError.INVALID_TIME_RANGE
                 if (values.schedule.days.isEmpty()) return FormError.BLANK_FIELDS
                 if (values.cooldown != null && values.cooldown !in 1..<86_400_000L) return FormError.INVALID_COOLDOWN
+                if (values.actionDelayMs != null && values.actionDelayMs <= 0L) return FormError.INVALID_ACTION_DELAY
             }
         }
         return null
@@ -219,6 +222,7 @@ enum class FormError {
     CANT_DEBOUNCE_ANY,
     INVALID_TIME_RANGE,
     INVALID_COOLDOWN,
+    INVALID_ACTION_DELAY,
 }
 
 enum class FormWarning(val description: Int) {
