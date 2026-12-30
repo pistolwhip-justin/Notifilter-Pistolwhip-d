@@ -11,9 +11,13 @@ Use the committed Gradle wrapper and GitHub Actions. The main branch test APK is
 
 ## Current candidate
 
-- Next development test release: `4.16.4` (`versionCode` 42).
-- Candidate adds multi-select Edit mode, confirmed bulk deletion, held reorder controls, requested filter summary order and optional HH:MM:SS wait-before-action scheduling with cancellation/history semantics. It retains original upstream JSON import compatibility, demo-data cleanup and One UI styling.
-- Do not mark this candidate released until CI tests, APK assembly, tag-to-source verification and asset checksum verification all pass.
+- Published development test release: `4.16.4` (`versionCode` 42).
+- Release page: https://github.com/pistolwhip-justin/Notifilter-Pistolwhip-d/releases/tag/v4.16.4
+- Direct APK: https://github.com/pistolwhip-justin/Notifilter-Pistolwhip-d/releases/download/v4.16.4/Notifilter_Pistolwhipd_v4.16.4.apk
+- Source commit: `5792aca6641980adf2f723345562be04e14bdd86`.
+- APK SHA-256: `40de95438dde734d2c0e335870ee151373d12d3ab61d834263fdb1abfa534107`.
+- Automated `testDebugUnitTest`, `testReleaseUnitTest`, and `evaluator:test` passed; APK assembly, package ID/label checks, release publication, tag-to-source mapping, and asset digest verification passed.
+- Physical A17 interaction and migration verification remains pending.
 
 ## Release requirements
 
