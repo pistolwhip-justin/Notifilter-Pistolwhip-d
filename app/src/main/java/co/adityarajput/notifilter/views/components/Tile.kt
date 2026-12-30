@@ -36,6 +36,8 @@ fun Tile(
     enabled: Boolean? = null,
     onEnabledChange: ((Boolean) -> Unit)? = null,
     trailingActions: @Composable RowScope.() -> Unit = {},
+    leadingActions: @Composable RowScope.() -> Unit = {},
+    showSwitch: Boolean = true,
 ) {
     val filterSwitchRow = enabled != null && onEnabledChange != null
     Card(
@@ -60,48 +62,59 @@ fun Tile(
         Column(
             Modifier
                 .fillMaxWidth()
-                .padding(dimensionResource(R.dimen.padding_large)),
+                .padding(
+                    start = dimensionResource(R.dimen.padding_large),
+                    top = dimensionResource(R.dimen.padding_large),
+                    bottom = dimensionResource(R.dimen.padding_large),
+                    end = if (filterSwitchRow) dimensionResource(R.dimen.padding_large) / 2
+                    else dimensionResource(R.dimen.padding_large),
+                ),
             Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
         ) {
             if (filterSwitchRow) {
                 Row(
                     Modifier.fillMaxWidth(),
-                    Arrangement.SpaceBetween,
-                    Alignment.CenterVertically,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(
-                        title,
+                    leadingActions()
+                    Column(
                         Modifier.weight(1f),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    VerticalDivider(
-                        Modifier.height(32.dp),
-                        thickness = 1.dp,
-                        color = MaterialTheme.colorScheme.outline,
-                    )
-                    Switch(
-                        checked = enabled == true,
-                        onCheckedChange = { onEnabledChange?.invoke(it) },
-                    )
+                        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
+                    ) {
+                        Text(
+                            leading,
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            ),
+                        )
+                        Text(title, style = MaterialTheme.typography.titleMedium)
+                        Text(content, style = MaterialTheme.typography.bodySmall)
+                        if (!trailing.isNullOrEmpty()) {
+                            Text(
+                                trailing,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                ),
+                            )
+                        }
+                        if (!preContent.isNullOrEmpty()) {
+                            Text(preContent, style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                    if (showSwitch) {
+                        Spacer(Modifier.width(8.dp))
+                        VerticalDivider(
+                            Modifier.height(32.dp),
+                            thickness = 1.dp,
+                            color = MaterialTheme.colorScheme.outline,
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Switch(
+                            checked = enabled == true,
+                            onCheckedChange = { onEnabledChange?.invoke(it) },
+                        )
+                    }
                     trailingActions()
-                }
-                Text(
-                    leading,
-                    style = MaterialTheme.typography.bodySmall.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    ),
-                )
-                if (!preContent.isNullOrEmpty()) {
-                    Text(preContent, style = MaterialTheme.typography.bodySmall)
-                }
-                Text(content, style = MaterialTheme.typography.bodySmall)
-                if (!trailing.isNullOrEmpty()) {
-                    Text(
-                        trailing,
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        ),
-                    )
                 }
             } else {
                 Row(
