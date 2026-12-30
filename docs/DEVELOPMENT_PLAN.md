@@ -37,7 +37,9 @@ Development is phase-based. A phase is complete only when its implementation, te
 - Exercise valid export/import round trips and malformed/unsupported JSON imports; verify existing filters remain intact after a failed import.
 - Inspect launcher icon in both standard and themed-icon modes on a Samsung device.
 
-## Current phase — One UI filter management and legacy import compatibility
+## Completed phase — One UI filter management and legacy import compatibility
+
+**Status:** Main-branch implementation and documentation were delivered in test release 4.16.3; A17 visual and behavior verification remains a user test.
 
 ### Scope
 
