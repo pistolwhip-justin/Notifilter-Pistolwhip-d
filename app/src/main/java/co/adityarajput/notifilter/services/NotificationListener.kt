@@ -512,7 +512,7 @@ class NotificationListener : NotificationListenerService() {
         if (pending.notification.timestamp != sbn.postTime) return
         if (pendingActions.remove(sbn.key, pending)) {
             pending.job.cancel()
-            recordCanceledAction(pending.filter, pending.notification)
+            recordCanceledAction(pending.notification)
         }
     }
 
