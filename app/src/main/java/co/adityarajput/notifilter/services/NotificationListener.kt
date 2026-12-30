@@ -206,11 +206,13 @@ class NotificationListener : NotificationListenerService() {
             }
             val job = serviceScope.launch {
                 delay(waitMs.milliseconds)
+                val pending = pendingActions[sbn.key] ?: return@launch
+                if (pending.notification.timestamp != notification.timestamp) return@launch
                 if (activeNotifications.none { it.key == sbn.key }) {
-                    if (pendingActions.remove(sbn.key) != null) {
+                    if (pendingActions.remove(sbn.key, pending)) {
                         recordCanceledAction(filter, notification)
                     }
-                } else if (pendingActions.remove(sbn.key) != null) {
+                } else if (pendingActions.remove(sbn.key, pending)) {
                     applyMatchedFilter(sbn, filter, notification, intents)
                 }
             }
@@ -508,9 +510,12 @@ class NotificationListener : NotificationListenerService() {
 
     override fun onNotificationRemoved(sbn: StatusBarNotification) {
         super.onNotificationRemoved(sbn)
-        val pending = pendingActions.remove(sbn.key) ?: return
-        pending.job.cancel()
-        recordCanceledAction(pending.filter, pending.notification)
+        val pending = pendingActions[sbn.key] ?: return
+        if (pending.notification.timestamp != sbn.postTime) return
+        if (pendingActions.remove(sbn.key, pending)) {
+            pending.job.cancel()
+            recordCanceledAction(pending.filter, pending.notification)
+        }
     }
 
     override fun onListenerDisconnected() {
