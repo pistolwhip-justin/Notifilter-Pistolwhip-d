@@ -534,34 +534,33 @@ private fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
             viewModel.state.values.copy(actionDelayMs = if (checked) 0L else null),
         )
     }
-    AnimatedVisibility(waitEnabled) {
-        Column(verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))) {
+    Column(verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))) {
+        Text(
+            stringResource(R.string.wait_before_action_description),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        TextButton(
+            onClick = { showWaitPicker = true },
+            enabled = waitEnabled,
+        ) {
+            val duration = viewModel.state.values.actionDelayMs ?: 0L
             Text(
-                stringResource(R.string.wait_before_action_description),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                String.format(
+                    java.util.Locale.ROOT,
+                    "%02d:%02d:%02d",
+                    duration / 3_600_000L,
+                    (duration / 60_000L) % 60L,
+                    (duration / 1_000L) % 60L,
+                ),
+                style = MaterialTheme.typography.titleLarge,
             )
-            TextButton(
-                onClick = { showWaitPicker = true },
-                enabled = waitEnabled,
-            ) {
-                val duration = viewModel.state.values.actionDelayMs ?: 0L
-                Text(
-                    String.format(
-                        java.util.Locale.ROOT,
-                        "%02d:%02d:%02d",
-                        duration / 3_600_000L,
-                        (duration / 60_000L) % 60L,
-                        (duration / 1_000L) % 60L,
-                    ),
-                    style = MaterialTheme.typography.titleLarge,
-                )
-            }
-            if (viewModel.state.error == FormError.INVALID_ACTION_DELAY) {
-                ErrorText(R.string.wait_duration_required)
-            }
+        }
+        if (viewModel.state.error == FormError.INVALID_ACTION_DELAY) {
+            ErrorText(R.string.wait_duration_required)
         }
     }
+    HorizontalDivider(color = MaterialTheme.colorScheme.outline, thickness = 1.dp)
     if (showWaitPicker) {
         SamsungClockDurationPicker(
             initialMillis = viewModel.state.values.actionDelayMs ?: 0L,
