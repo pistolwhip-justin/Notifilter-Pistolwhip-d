@@ -38,7 +38,7 @@ class FilterImportSerializationTest {
             [{
               "app": {"name": "Mail", "packageName": "com.example.mail"},
               "regexPattern": "important",
-              "action": "DISMISS",
+              "action": {"type": "co.adityarajput.notifilter.data.models.Action.DISMISS"},
               "regexTarget": "OR"
             }]
         """.trimIndent()
