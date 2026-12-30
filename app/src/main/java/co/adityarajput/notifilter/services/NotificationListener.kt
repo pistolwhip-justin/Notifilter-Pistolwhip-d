@@ -202,7 +202,7 @@ class NotificationListener : NotificationListenerService() {
         if (waitMs > 0L) {
             pendingActions.remove(sbn.key)?.let { previous ->
                 previous.job.cancel()
-                recordCanceledAction(previous.notification)
+                recordCanceledAction(previous.notification, previous.actionDescription)
             }
             val job = serviceScope.launch {
                 delay(waitMs.milliseconds)
@@ -210,13 +210,13 @@ class NotificationListener : NotificationListenerService() {
                 if (pending.notification.timestamp != notification.timestamp) return@launch
                 if (activeNotifications.none { it.key == sbn.key }) {
                     if (pendingActions.remove(sbn.key, pending)) {
-                        recordCanceledAction(notification)
+                        recordCanceledAction(notification, filter.action.verb())
                     }
                 } else if (pendingActions.remove(sbn.key, pending)) {
                     applyMatchedFilter(sbn, filter, notification, intents)
                 }
             }
-            pendingActions[sbn.key] = PendingAction(notification, job)
+            pendingActions[sbn.key] = PendingAction(notification, filter.action.verb(), job)
             Logger.i("NotificationListener", "Scheduled action for ${waitMs}ms")
             return
         }
@@ -226,15 +226,16 @@ class NotificationListener : NotificationListenerService() {
 
     private data class PendingAction(
         val notification: Notification,
+        val actionDescription: String,
         val job: Job,
     )
 
     private val pendingActions = java.util.concurrent.ConcurrentHashMap<String, PendingAction>()
 
-    private fun recordCanceledAction(notification: Notification) {
+    private fun recordCanceledAction(notification: Notification, actionDescription: String) {
         serviceScope.launch {
             val canceled = notification.copy(
-                content = listOf(notification.content, getString(R.string.action_canceled_expired))
+                content = listOf(notification.content, getString(R.string.action_canceled_expired, actionDescription))
                     .filter { it.isNotBlank() }
                     .joinToString("\\n"),
                 timestamp = System.currentTimeMillis(),
@@ -512,7 +513,7 @@ class NotificationListener : NotificationListenerService() {
         if (pending.notification.timestamp != sbn.postTime) return
         if (pendingActions.remove(sbn.key, pending)) {
             pending.job.cancel()
-            recordCanceledAction(pending.notification)
+            recordCanceledAction(pending.notification, pending.actionDescription)
         }
     }
 
