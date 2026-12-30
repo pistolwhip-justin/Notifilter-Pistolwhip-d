@@ -13,7 +13,7 @@
 
 - Replaced outlined section cards with dark-grey filled One UI surfaces on OLED black.
 - Reduced the main app title, removed the logo beside it, and moved Settings into a three-dot overflow menu after the History action.
-- Replaced filter-row expansion with tap-to-edit and a trailing enable/disable switch; filter deletion is available from the filter's overflow menu.
+- Replaced filter-row expansion with tap-to-edit and a trailing enable/disable switch; bulk deletion is available in main-screen Edit mode.
 - Kept priority adjustment available from the main overflow menu, with per-filter move controls while adjusting.
 - Converted app, match-target, action and delay choices to single-column, mutually exclusive trailing switches.
 - Removed debug demo-data seeding and added a one-time cleanup for the known seeded filter examples in existing test installations.
