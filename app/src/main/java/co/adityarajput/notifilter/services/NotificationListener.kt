@@ -200,6 +200,10 @@ class NotificationListener : NotificationListenerService() {
 
         val waitMs = filter.actionDelayMs ?: 0L
         if (waitMs > 0L) {
+            pendingActions.remove(sbn.key)?.let { previous ->
+                previous.job.cancel()
+                recordCanceledAction(previous.filter, previous.notification)
+            }
             val job = serviceScope.launch {
                 delay(waitMs.milliseconds)
                 if (activeNotifications.none { it.key == sbn.key }) {
