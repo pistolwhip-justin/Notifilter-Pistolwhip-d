@@ -66,7 +66,7 @@ Development is phase-based. A phase is complete only when its implementation, te
 
 ## Current phase — filter editing, priority management and wait-before-action
 
-**Status:** Implementation and CI validation in progress.
+**Status:** Test release 4.16.4 published; automated checks passed. Physical A17 verification remains pending.
 
 ### Scope
 
