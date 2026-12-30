@@ -35,6 +35,10 @@ Automated compilation does not verify device behavior. On a target Samsung devic
 
 Record device model, Android version, test steps and results without recording notification contents.
 
+## Shared Android UI checks for future UI changes
+
+When diagnostic UI source is next modified, compare page headers, menus, OLED-black background, rounded grey-filled sections, typography, setting descriptions, switch placement and system colors against the user's supplied Samsung One UI screenshots. Do not mark these checks complete until verified on a target Samsung device.
+
 ## Diagnostic branch checks
 
 Capture a diagnostic report while the failure is present and before force-stopping/reopening the app. Confirm that the report is uploaded only after explicit user action and contains no notification payloads or token material.
