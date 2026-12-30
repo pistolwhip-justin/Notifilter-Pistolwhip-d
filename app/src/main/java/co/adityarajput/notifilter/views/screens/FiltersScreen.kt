@@ -11,7 +11,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
@@ -207,7 +206,6 @@ fun FiltersScreen(
                         trailing = if (!filter.enabled) stringResource(R.string.filter_disabled)
                         else if (!filter.historyEnabled) stringResource(R.string.history_disabled)
                         else pluralStringResource(R.plurals.hit, filter.hits, filter.hits),
-                        preContent = filter.schedule.description,
                         onClick = {
                             if (isEditMode) {
                                 selectedFilterIds = if (selectedFilterIds.contains(filter.id)) {
