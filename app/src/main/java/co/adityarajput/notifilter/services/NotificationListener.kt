@@ -242,7 +242,7 @@ class NotificationListener : NotificationListenerService() {
                 timestamp = System.currentTimeMillis(),
                 showInHistory = true,
                 showInWidget = false,
-                filterId = if (filters.any { it.id == filter.id }) filter.id else null,
+                filterId = null,
                 id = 0,
             )
             repository.upsert(canceled)
