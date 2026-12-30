@@ -7,6 +7,7 @@ Before changing this repository, read the current global development protocols a
 - Keep diagnostic instrumentation isolated from the normal development branch unless explicitly approved.
 - Preserve upstream attribution and GPL-3.0 licensing.
 - Do not change technical identifiers beyond the explicit package identity decision recorded in `docs/DECISIONS.md`.
-- Update the root README and affected project documents in every phase.
+- Unless explicitly overridden, follow the global Samsung One UI Settings styling standard (development protocols Section 7.6) for future Android UI changes.
+- Update the root README and affected project documents in every phase, including shared documentation on both branches when requested; do not imply branch-specific code changes were shared.
 - Never claim that a build, test, installation, or device behavior is verified without evidence.
 - Publish Android test APKs through immutable GitHub Releases and verify the source commit, APK, and release metadata.
