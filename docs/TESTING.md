@@ -30,7 +30,12 @@ Automated compilation does not verify device behavior. On a target Samsung devic
 - Settings > Apps and launcher display name;
 - One UI Settings-style headers, overflow menus, grouped dark-grey filled surfaces without outline borders, title/description hierarchy, spacing and trailing switches with separators;
 - fresh debug install has no demo filters; upgrade cleanup removes the known seeded examples without clearing unrelated user-created filters;
-- filter title tap opens edit; trailing enable switch updates enabled state; contextual overflow delete confirms and removes the selected filter;
+- filter rows show app name, match expression, action and hit count in the requested order; right-side switch and divider spacing match the One UI reference;
+- Edit mode shows circular selection controls; select multiple filters, confirm the count in the deletion dialog, cancel once, then confirm and verify only selected filters are deleted;
+- long-press the three-line reorder handle and verify filter priority changes persist after leaving/reopening the screen;
+- wait-before-action defaults to 00:00:00 and is disabled while off; when enabled, the HH:MM:SS picker is accessible and a positive value is required before proceeding;
+- test delayed dismiss/tap/action while the source notification remains active; verify the action fires only after the configured wait;
+- remove/dismiss a source notification before the wait expires; verify the action does not fire, one cancellation entry appears in History, and the filter hit count does not increase;
 - main header has no logo, smaller title, History action before the three-dot Settings menu;
 - app, match-target, action and delay options are single-column exclusive switches, with exactly one active selection per category;
 - OLED-black screens, white text, divider styling and system-themed switches;
