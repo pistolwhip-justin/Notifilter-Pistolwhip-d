@@ -40,7 +40,7 @@ The application ID intentionally differs from upstream so the fork can be instal
 
 ## 📲 Install
 
-Test builds are published on this repository's [GitHub Releases](https://github.com/pistolwhip-justin/Notifilter-Pistolwhip-d/releases) page. Test/debug-signed APKs are for sideloading and are not production or Play Store releases.
+Latest test build: [Notifilter Pistolwhip'd 4.16.4 APK](https://github.com/pistolwhip-justin/Notifilter-Pistolwhip-d/releases/download/v4.16.4/Notifilter_Pistolwhipd_v4.16.4.apk) ([release notes](https://github.com/pistolwhip-justin/Notifilter-Pistolwhip-d/releases/tag/v4.16.4)). Previous and future test builds are listed on the [GitHub Releases](https://github.com/pistolwhip-justin/Notifilter-Pistolwhip-d/releases) page. Test/debug-signed APKs are for sideloading and are not production or Play Store releases.
 
 After installation, grant notification access. Some filter actions require additional permissions or Android system settings.
 
