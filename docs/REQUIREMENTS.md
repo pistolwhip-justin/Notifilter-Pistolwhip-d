@@ -24,9 +24,13 @@
 - Import accepts exports from the original upstream app as well as current fork exports, including legacy floating-point duration values and the former parameterized ALERT action.
 - Debug/test builds must not insert sample filters or sample notification history on a fresh installation. Existing known demo filter entries from earlier test builds are cleaned once without clearing unrelated user-created filters.
 - Filter-list cards use filled dark-grey surfaces without outline borders. Tapping a filter opens its editor; an enabled-state switch is aligned to the right of its title.
-- Filter deletion is moved to a contextual overflow menu; the expanded action row and its history-reset action are removed.
+- Filter rows show app name, matched title/content expression, filter action, and hit count in that order. The enable switch is placed at the far right with a separated vertical divider and reduced right inset.
+- Individual filter overflow menus are removed. The main overflow menu's Edit mode shows circular selection controls; selecting filters exposes a bulk-delete action in the former History position. Deletion requires an OK/Cancel confirmation that states the selected count.
+- In Edit mode, the enable switch is replaced by a three-line reorder handle. Touch-and-hold enters reorder controls for changing filter priority.
 - The main screen has no leading app-logo icon, uses a smaller app title, shows History before a three-dot Settings menu, and uses the overflow menu for navigation.
 - Filter creation choices (app, match target, action, and delay mode) use full-width single-column rows with trailing system-colored switches. Each exclusive category has one selected option at a time; selecting another option moves the active state to it.
+- The Action step begins with a Wait before action switch and a visible HH:MM:SS duration control, defaulting to 00:00:00 and disabled while the switch is off. Enabling it requires a positive duration before the user can continue. The duration modal uses a Samsung Clock-inspired hours/minutes/seconds wheel.
+- The wait duration is applied after a matching notification arrives and before the selected action executes. If the source notification disappears before the wait expires, cancel the action, add a cancellation entry to History, and do not increment the filter's hit count.
 
 ## Diagnostic branch
 
