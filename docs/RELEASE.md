@@ -9,6 +9,10 @@ Use the committed Gradle wrapper and GitHub Actions. The main branch test APK is
 ./gradlew --no-daemon assembleDebug
 ```
 
+## Current diagnostic release state
+
+The last diagnostic test build documented on this branch is 4.15.1. The diagnostic uploader still contains a former repository slug according to the last code review; do not rely on a new diagnostic report upload until the uploader target is corrected and tested. This documentation-only phase does not alter or republish the diagnostic APK.
+
 ## Release requirements
 
 - Use a dedicated versioned GitHub Actions workflow for each version.
