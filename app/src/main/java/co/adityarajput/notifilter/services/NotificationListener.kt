@@ -202,7 +202,7 @@ class NotificationListener : NotificationListenerService() {
         if (waitMs > 0L) {
             pendingActions.remove(sbn.key)?.let { previous ->
                 previous.job.cancel()
-                recordCanceledAction(previous.filter, previous.notification)
+                recordCanceledAction(previous.notification)
             }
             val job = serviceScope.launch {
                 delay(waitMs.milliseconds)
@@ -210,13 +210,13 @@ class NotificationListener : NotificationListenerService() {
                 if (pending.notification.timestamp != notification.timestamp) return@launch
                 if (activeNotifications.none { it.key == sbn.key }) {
                     if (pendingActions.remove(sbn.key, pending)) {
-                        recordCanceledAction(filter, notification)
+                        recordCanceledAction(notification)
                     }
                 } else if (pendingActions.remove(sbn.key, pending)) {
                     applyMatchedFilter(sbn, filter, notification, intents)
                 }
             }
-            pendingActions[sbn.key] = PendingAction(filter, notification, intents, job)
+            pendingActions[sbn.key] = PendingAction(notification, job)
             Logger.i("NotificationListener", "Scheduled action for ${waitMs}ms")
             return
         }
@@ -225,15 +225,13 @@ class NotificationListener : NotificationListenerService() {
     }
 
     private data class PendingAction(
-        val filter: Filter,
         val notification: Notification,
-        val intents: Intents,
         val job: Job,
     )
 
     private val pendingActions = java.util.concurrent.ConcurrentHashMap<String, PendingAction>()
 
-    private fun recordCanceledAction(filter: Filter, notification: Notification) {
+    private fun recordCanceledAction(notification: Notification) {
         serviceScope.launch {
             val canceled = notification.copy(
                 content = listOf(notification.content, getString(R.string.action_canceled_expired))
