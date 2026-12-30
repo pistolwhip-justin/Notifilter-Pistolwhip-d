@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — Filter editing and wait-before-action
+## 4.16.4 — Filter editing and wait-before-action (test release)
 
 - Reordered saved filter information to app name, match expression, action and hit count.
 - Moved the enable switch and divider closer to the right edge; removed individual filter overflow menus.
